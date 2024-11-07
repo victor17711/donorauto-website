@@ -1,0 +1,27 @@
+export type Review = {
+  avatar: string,
+  author: string,
+  rating: number,
+  textContent: string
+}
+
+export type CarTag = "popular" | "newCars" | "discount";
+
+export type CarCardType = {
+  id: string,
+  image: string,
+  price: string,
+  year: number,
+  brand: string,
+  model: string,
+  fuelCapacity: number,
+  transmission: string,
+  seats: number,
+  tag: CarTag
+}
+
+export const CarTagFullName: Record<CarTag, string> = {
+  "popular": "Popular",
+  "newCars": "New cars",
+  "discount": "Reducere"
+}
