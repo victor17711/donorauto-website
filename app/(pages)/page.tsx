@@ -187,7 +187,7 @@ export default function Page() {
   return (
       <div className="mt-5 bg-black">
         {/*--------Section 1----------*/}
-        <SectionWrapper className={"flex flex-wrap gap-6 bg-black pt-14"}>
+        <SectionWrapper className={"flex flex-wrap gap-6 bg-black pt-14 justify-between"}>
           {servicesArr.map(({image, imageAlt, text, buttonText, extended}, index) =>
             <HomeCard key={index} image={image} imageAlt={imageAlt} text={text} buttonText={buttonText} extended={extended}/>
           )}
@@ -297,8 +297,6 @@ export default function Page() {
         </SectionWrapper>
         {/*----------Section 5-----------*/}
         <TestimonialsSection reviews={reviewsMap}/>
-
-        {/*<Ellipse className="top-[867px] left-[43px]" size={100} rotate={30} transparent/>*/}
       </div>
   );
 };

@@ -38,7 +38,7 @@ export default function RootNavbar() {
          maxWidth="full"
          height="80px"
          classNames={{
-           wrapper: "bg-black md:px-5 xl:px-20 2xl:px28",
+           wrapper: "bg-black px-3 md:px-5 xl:px-20 2xl:px28",
      }}
          onMenuOpenChange={setIsMenuOpen}
      >

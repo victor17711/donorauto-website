@@ -5,7 +5,7 @@ import {MdOutlineEmail} from "react-icons/md";
 export default function TopContactBox() {
 
   return (
-      <div className="bg-primary w-full h-10 flex justify-between px-2 md:px-12 xl:px-36 2xl:px-44 items-center text-[10px] sm:text-sm">
+      <div className="bg-primary w-full h-10 flex justify-between px-3 md:px-5 xl:px-20 2xl:px28 items-center text-[10px] sm:text-sm">
         <div className="flex gap-1 md:gap-2 items-center">
           <IoLocationOutline size={16}/>
           Str. Petru Rareș 77/1, Chișinău

@@ -19,11 +19,11 @@ const plusJakartaSansFont = Plus_Jakarta_Sans({
 export default async function HomeCard({image, imageAlt, buttonText, text, extended}: Props) {
 
   return (
-      <div className={`${plusJakartaSansFont.className} p-6 flex max-w-full sm:max-w-[48%] relative z-10
-      ${extended ? "lg:max-w-[40%] bg-[url('/rectangles-background-1.svg')]" : "lg:max-w-[27%] bg-[url('/rectangles-background.svg')]"} w-full 
-      flex-col justify-between items-start bg-primary rounded-[30px]  bg-no-repeat`}
+      <div className={`${plusJakartaSansFont.className} p-6 gap-[18px] flex max-w-full sm:max-w-[48%] relative z-10
+      ${extended ? "lg:max-w-[41%] bg-[url('/rectangles-background-1.svg')] md:pr-28 lg:pr-36 xl:44 2xl:pr-56" : "lg:max-w-[27%] bg-[url('/rectangles-background.svg')]"} w-full 
+      flex-col justify-between items-start bg-primary rounded-[30px] bg-no-repeat`}
       >
-        <Image src={image} alt={imageAlt}/>
+        <Image radius="none" src={image} alt={imageAlt}/>
         <div className="flex flex-col justify-between items-start gap-5">
           <p className={"text-3xl text-white font-semibold"}>
             {text}
