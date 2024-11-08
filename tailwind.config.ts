@@ -10,6 +10,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      borderRadius: {
+        default: "30px !important"
+      },
       colors: {
         primary: "#CB1C13",
         secondary: "#A30C0C",

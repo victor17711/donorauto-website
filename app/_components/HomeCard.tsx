@@ -21,7 +21,7 @@ export default async function HomeCard({image, imageAlt, buttonText, text, exten
   return (
       <div className={`${plusJakartaSansFont.className} p-6 gap-[18px] flex max-w-full sm:max-w-[48%] relative z-10
       ${extended ? "lg:max-w-[41%] bg-[url('/rectangles-background-1.svg')] md:pr-28 lg:pr-36 xl:44 2xl:pr-56" : "lg:max-w-[27%] bg-[url('/rectangles-background.svg')]"} w-full 
-      flex-col justify-between items-start bg-primary rounded-[30px] bg-no-repeat`}
+      flex-col justify-between items-start bg-primary rounded-default bg-no-repeat`}
       >
         <Image radius="none" src={image} alt={imageAlt}/>
         <div className="flex flex-col justify-between items-start gap-5">

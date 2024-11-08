@@ -20,7 +20,7 @@ export default function TestimonialsSliderItem({review}: Props) {
          transition={{duration: 0.5}}
          className={`${isPresent ? "static" : "absolute"}`}
      >
-      <div className="bg-white p-8 text-black md:12 lg:p-16 rounded-[30px] flex flex-col">
+      <div className="bg-white p-8 text-black md:12 lg:p-16 rounded-default flex flex-col">
        <Image radius="none" src="/quotes-icon.svg" alt="quotes" width={60}/>
        <p className="mt-2 border-b-1 border-[#D4D4D4] p-2">
         {review.textContent}

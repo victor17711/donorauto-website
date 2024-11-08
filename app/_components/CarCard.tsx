@@ -22,7 +22,7 @@ const CarTagDoc = {
 
 function CarTag({tag}: {tag: CarCardType["tag"]}) {
 
-  return <div className={`absolute left-4 bottom-4 md:bottom-8 md:left-8 z-10 rounded-[30px]  w-[110px] h-[30px] md:w-[141px] md:h-[42px] font-medium
+  return <div className={`absolute left-4 bottom-4 md:bottom-8 md:left-8 z-10 rounded-default  w-[110px] h-[30px] md:w-[141px] md:h-[42px] font-medium
    flex items-center justify-center gap-[10px] text-xs md:text-base ${CarTagDoc[tag].class}`}
   >
     <Image src={CarTagDoc[tag].icon} alt={tag} className="h-[16px] w-[16px] md:h-[24px] md:w-[24px]"/>
@@ -35,7 +35,7 @@ export default function CarCard({item}: Props) {
   return (
       <div className="min-w-[220px] md:min-w-[340px]">
     <div className="relative">
-      <Image className="rounded-[30px]" src={item.image} alt={item.model}/>
+      <Image className="rounded-default" src={item.image} alt={item.model}/>
       <CarTag tag={item.tag}/>
     </div>
     <div className="mt-3 md:mt-5 flex flex-col gap-2 md:gap-3">

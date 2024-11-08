@@ -231,7 +231,7 @@ export default function Page() {
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
               dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
             </p>
-            <div className="bg-white p-7 pr-14 rounded-[30px] items-center flex gap-6 mt-5 md:w-[80%]">
+            <div className="bg-white p-7 pr-14 rounded-default items-center flex gap-6 mt-5 md:w-[80%]">
               <Image src="/icon-smart-home.svg" className="min-w-10 min-h-10" alt="smart home"/>
               <div className="text-white flex flex-col gap-2">
                 <h3 className="text-lg font-medium text-[#EE4343]">Lorem ipsum dolor</h3>
@@ -240,7 +240,7 @@ export default function Page() {
                 </p>
               </div>
             </div>
-            <div className="bg-white p-7 pr-14 rounded-[30px] items-center flex gap-6 mt-5 md:w-[80%]">
+            <div className="bg-white p-7 pr-14 rounded-default items-center flex gap-6 mt-5 md:w-[80%]">
               <Image src="/icon-user-octagon.svg" className="min-w-10 min-h-10" alt="smart home"/>
               <div className="text-white flex flex-col gap-2">
                 <h3 className="text-lg font-medium text-[#EE4343]">Lorem ipsum dolor</h3>
@@ -251,10 +251,10 @@ export default function Page() {
             </div>
           </div>
           <div className="flex gap-5">
-            <Image src="/section-2-img-1.jpeg" className="object-cover rounded-[30px]" width={280} height={500} alt="Polishing car"/>
+            <Image src="/car-service-background.jpeg" className="object-cover rounded-default" width={280} height={500} alt="Polishing car"/>
             <div className="flex flex-col gap-5 md:translate-y-[-67px]">
-              <Image src="/section-2-img-2.png" className="object-cover rounded-[30px]" width={277} height={280} alt="Insurance car"/>
-              <Image src="/section-2-img-3.png" className="object-cover rounded-[30px]" width={277} height={180} alt="Rent car"/>
+              <Image src="/insurance-background.png" className="object-cover rounded-default" width={277} height={280} alt="Insurance car"/>
+              <Image src="/car-rent-background.png" className="object-cover rounded-default" width={277} height={180} alt="Rent car"/>
             </div>
           </div>
           <Ellipse className="top-[10px] right-[16%]" size={60} rotate={120} />
@@ -272,7 +272,7 @@ export default function Page() {
           </H2>
           <div className="flex flex-col md:flex-row gap-4 md:gap-8 lg:gap-12">
             {insuranceCards.map(({image, imageAlt, imgBackgroundColor, title, text}) =>
-                <div key={title} className="bg-white p-8 md:12 lg:p-16 rounded-[30px] items-center text-center flex flex-col gap-6">
+                <div key={title} className="bg-white p-8 md:12 lg:p-16 rounded-default items-center text-center flex flex-col gap-6">
                   <div className={`h-[90px] w-[90px] rounded-full ${imgBackgroundColor} flex justify-center items-center`}>
                     <Image radius="none" width={40} height={40} src={image} alt={imageAlt}/>
                   </div>
