@@ -3,6 +3,7 @@ import PredHeader from "@/app/_components/PredHeader";
 import H2 from "@/app/_components/H2";
 import {Image} from "@nextui-org/image";
 import CarServiceCards from "@/app/_components/CarServiceCards";
+import {serviceCardsArr} from "@/app/lib/constants";
 
 const citiesArr1 = ["Chişinău", "Bălți", "Florești", "Fălești", "Comrat", "Briceni"];
 const citiesArr2 = ["Edineț", "Soroca", "Cahul", "Orhei", "Călărași", "Anenii Noi"];
@@ -46,7 +47,7 @@ export default function Page() {
           <H2>
             LOREM IPSUN DONEC
           </H2>
-          <CarServiceCards className="mt-[50px]" />
+          <CarServiceCards items={serviceCardsArr} className="mt-[50px]" />
         </SectionWrapper>
       </>
   );

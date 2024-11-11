@@ -1,57 +1,31 @@
 import {JSX} from "react";
 import Ellipse from "@/app/_components/Ellipse";
 
-const servicesMap = [
-  {
-    image: "bg-[url(/insurance-background.png)]",
-    title: "ASIGURARE",
-    text: "AUTO",
-    width: "w-[100%] md:w-[48%] lg:w-[27%]",
-    href: "/insurance"
-  },
-  {
-    image: "bg-[url(/car-rent-background.png)]",
-    title: "RENT",
-    text: "ARENDĂ MAŞINI",
-    width: "w-[100%] md:w-[48%] lg:w-[27%]",
-    href: "/rent"
-  },
-  {
-    image: "bg-[url(/car-service-background.jpeg)]",
-    title: "SERVICE",
-    text: "AUTO SERVICE",
-    width: "w-[100%] md:w-[48%] lg:w-[38%]",
-    href: "/service"
-  },
-  {
-    image: "bg-[url(/evacuator-background.png)]",
-    title: "EVACUATOR",
-    text: "EVACUARE AUTO",
-    width: "w-[100%] md:w-[48%] lg:w-[38%]",
-    href: "/evacuator"
-  },
-  {
-    image: "bg-[url(/car-wash-background.jpeg)]",
-    title: "SPĂLĂTORIE",
-    text: "AUTO SPĂLĂTORIE",
-    width: "w-[100%] lg:w-[58%]",
-    href: "/car-wash"
-  }
-]
+export type ServiceCardsType = {
+  image: string,
+  title: string,
+  text: string,
+  width: string,
+  href: string,
+  titleClass?: string
+}
 
-type Props = JSX.IntrinsicElements["div"];
+type DivProps = JSX.IntrinsicElements["div"];
+interface Props extends DivProps {
+  items: ServiceCardsType[]
+}
 
-export default function CarServiceCards({className}: Props) {
+export default function CarServiceCards({className, items, ...props}: Props) {
 
   return (
-      <div className={`flex flex-wrap relative gap-x-[4%] gap-y-[15px] md:gap-y-[30px] lg:gap-y-[50px] justify-between cursor-pointer ${className}`}>
-        {servicesMap.map((item, index) =>
+      <div className={`flex flex-wrap relative gap-x-[4%] gap-y-[15px] md:gap-y-[30px] lg:gap-y-[50px] justify-between ${className}`} {...props}>
+        {items.map((item, index) =>
             <a
                 key={index}
                href={item.href}
-               className={`flex flex-col justify-end px-4 py-7 gap-3 relative rounded-default ${item.image} ${item.width} bg-center h-[320px] bg-cover duration-200 transition-opacity hover:opacity-85`}
+               className={`flex flex-col justify-end px-4 py-7 gap-3 relative rounded-default cursor-pointer ${item.image} ${item.width} bg-center h-[320px] bg-cover duration-200 transition-opacity hover:opacity-85`}
             >
-              <p className={`relative z-10 text-4xl ${index === 0 ? "xl:text-[43px]" : "xl:text-[57px]"} font-semibold opacity-60`}>
+              <p className={`relative z-10 text-4xl font-semibold opacity-60 ${item.titleClass || "xl:text-[57px]"}`}>
                 {item.title}
               </p>
               <p className="relative z-10 text-lg lg:text-xl font-medium">

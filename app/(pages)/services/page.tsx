@@ -1,6 +1,7 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import H2 from "@/app/_components/H2";
 import CarServiceCards from "@/app/_components/CarServiceCards";
+import {serviceCardsArr} from "@/app/lib/constants";
 
 export default async function Page() {
 
@@ -12,7 +13,7 @@ export default async function Page() {
         <H2 className="mt-[20px]">
           LOREM IPSUN DONEC
         </H2>
-        <CarServiceCards className="mt-[80px]"/>
+        <CarServiceCards items={serviceCardsArr} className="mt-[80px]"/>
       </SectionWrapper>
   );
 };

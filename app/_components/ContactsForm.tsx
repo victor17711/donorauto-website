@@ -1,6 +1,6 @@
 "use client"
 
-import React, {JSX, useState} from "react";
+import React, {JSX} from "react";
 import {zodResolver} from "@hookform/resolvers/zod";
 import {Controller, useForm} from "react-hook-form";
 import {Button, Checkbox, Input, Textarea} from "@nextui-org/react";
@@ -26,7 +26,7 @@ export default function ContactsForm({className, ...props}: Props) {
   });
 
   const onSubmit = handleSubmit(async (data) => {
-    await new Promise(res => setTimeout(() => res("idi nahui"), 2000));
+    await new Promise(res => setTimeout(() => res(""), 2000));
     console.log(data);
   })
 
