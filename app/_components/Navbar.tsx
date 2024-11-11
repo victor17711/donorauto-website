@@ -29,6 +29,27 @@ export default function RootNavbar() {
   const pathName = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrollY, setScrollY] = useState(0);
+  const [activePage, setActivePage] = useState<string | null>(null);
+
+  console.log(pathName);
+
+  useEffect(() => {
+    let activeLink: string | null = null;
+
+    Object.keys(linksMap).forEach(link => {
+      // If path name starts with any link in the list then set that button active
+      if (pathName.startsWith(link)) {
+        activeLink = link;
+      }
+    })
+
+    // If no link is matched and this is not home page then set it to null
+    if (activeLink === "/" && pathName !== "/") {
+      activeLink = null
+    }
+
+    setActivePage(activeLink);
+  }, [pathName]);
 
   useEffect(() => {
     setScrollY(window.scrollY);
@@ -63,7 +84,7 @@ export default function RootNavbar() {
        <NavbarContent className="hidden lg:flex text-white lg:gap-1" justify="center">
          {Object.entries(linksMap).map(([key, value]) =>
              <NavbarItem key={key}>
-               {pathName === key
+               {activePage === key
                  ? <Button radius="full" as={Link} className="bg-[#EE43434D]/30 px-2 xl:px-4" variant="light" href={key}>
                      {value}
                    </Button>
@@ -83,7 +104,7 @@ export default function RootNavbar() {
        <NavbarMenu className={`${scrollY < 40 ? "translate-y-[40px]" : ""}`}>
          {Object.entries(linksMap).map(([key, value]) =>
              <NavbarMenuItem key={key}>
-               {pathName === key
+               {activePage === key
                    ? <Button radius="full" as={Link} className="bg-[#EE43434D]/30" variant="light" href={key} fullWidth>
                      {value}
                    </Button>
