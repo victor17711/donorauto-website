@@ -187,7 +187,7 @@ export default function Page() {
   return (
       <div className="mt-5 bg-black">
         {/*--------Section 1----------*/}
-        <SectionWrapper className={"flex flex-wrap gap-6 bg-black pt-14 justify-between"}>
+        <SectionWrapper className={"flex flex-wrap gap-6 bg-black pt-14 justify-between pb-56"}>
           {servicesArr.map(({image, imageAlt, text, buttonText, extended}, index) =>
             <HomeCard key={index} image={image} imageAlt={imageAlt} text={text} buttonText={buttonText} extended={extended}/>
           )}
@@ -221,7 +221,7 @@ export default function Page() {
           <Ellipse className="top-[10px] right-[60px]" size={60} rotate={120} />
         </SectionWrapper>
         {/*----------Section 2-----------*/}
-        <SectionWrapper extended className="flex-col flex md:flex-row gap-9 mt-56 mb-44 items-center md:items-end">
+        <SectionWrapper extended className="flex-col flex md:flex-row gap-9 mb-44 items-center md:items-end">
           <div className="flex flex-col gap-4 w-full md:max-w-[47%]">
             <PredHeader text={"CINE NOI SUNTEM?"} />
             <H2>
