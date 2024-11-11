@@ -1,5 +1,6 @@
 import {JSX} from "react";
 import Ellipse from "@/app/_components/Ellipse";
+import {Link} from "@nextui-org/link";
 
 export type ServiceCardsType = {
   image: string,
@@ -20,7 +21,7 @@ export default function CarServiceCards({className, items, ...props}: Props) {
   return (
       <div className={`flex flex-wrap relative gap-x-[4%] gap-y-[15px] md:gap-y-[30px] lg:gap-y-[50px] justify-between ${className}`} {...props}>
         {items.map((item, index) =>
-            <a
+            <Link
                 key={index}
                href={item.href}
                className={`flex flex-col justify-end px-4 py-7 gap-3 relative rounded-default cursor-pointer ${item.image} ${item.width} bg-center h-[320px] bg-cover duration-200 transition-opacity hover:opacity-85`}
@@ -32,7 +33,7 @@ export default function CarServiceCards({className, items, ...props}: Props) {
                 {item.text}
               </p>
               <div className="absolute top-0 left-0 w-full h-full bg-cover bg-gradient-to-t from-black to-black/0 opacity-60"></div>
-            </a>
+            </Link>
         )}
         <Ellipse className="bottom-[-60px] right-[-60px] overflow-hidden" size={100} rotate={30} transparent/>
       </div>

@@ -4,30 +4,46 @@ import {MdOutlineEmail} from "react-icons/md";
 import {Button, Input} from "@nextui-org/react";
 import {FaFacebookF, FaInstagram, FaLinkedinIn} from "react-icons/fa";
 import {Link} from "@nextui-org/link";
+import {termsLink} from "@/app/lib/links";
 
-const quickLinksMap = {
-  "Home": "/",
-  "About": "/about",
-  "Listings": "#",
-  "Services": "/services",
-  "Blogs": "/blogs",
-  "Become an Agent": "#"
-}
-
-const discoveryMap = {
-  "Canada": "#",
-  "United States": "#",
-  "Germany": "#",
-  "Africa": "#",
-  "India": "#",
-}
-
+const linkColumns = [
+  {
+    title: "Link-urile utile",
+    links: {
+      "Servicii": "/services",
+      "Regiuni": "/regions",
+      "Abonamente": "/subscriptions",
+      "Magazin": "/shop",
+      "Blog": "/blog",
+    }
+  },
+  {
+    title: "Servicii oferite",
+    links: {
+      "Chirie auto": "/services/rent",
+      "Evacuator": "/services/evacuation-car",
+      "Service auto": "/services/car-service",
+      "Spălătorie auto": "/services/car-wash",
+      "Asigurare": "/services/insurance",
+    }
+  },
+  {
+    title: "Informaţii",
+    links: {
+      "Despre Noi": "/about",
+      "Contacte": "/contacts",
+      "Termeni şi condiţii": termsLink,
+      "Politica Cookie": "#",
+      "Disclaimer": "#"
+    }
+  }
+]
 
 export default async function Footer() {
 
   return (
       <footer className="h-[420px] pt-16 flex flex-col justify-between">
-        <div className="flex flex-col md:flex-row gap-10 xl:gap-20 mx-4 lg:mx-28">
+        <div className="flex flex-col md:flex-row gap-10 xl:gap-20 px-3 md:px-5 xl:px-20 2xl:px28">
           {/*-------------Column 1---------------*/}
           <div className="flex flex-col gap-6 md:w-[25%]">
             <Image
@@ -42,47 +58,35 @@ export default async function Footer() {
               Lake City, UT 84104
             </p>
             <div className="flex gap-2 items-center mt-5">
-              <HiOutlinePhone size={20}/>
+              <HiOutlinePhone className="min-h-[20px] min-w-[20px]"/>
               <p>
                 +373 206-214-2298
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <MdOutlineEmail size={20}/>
+              <MdOutlineEmail className="min-h-[20px] min-w-[20px]"/>
               <p>
                 support@donorauto.md
               </p>
             </div>
           </div>
-          <div className="flex gap-10 xl:gap-20">
-            {/*-------------Column 2---------------*/}
-            <div className="flex flex-col gap-8">
-              <p className="text-lg font-medium">
-                Quick Links
-              </p>
-              <ul className="flex flex-col gap-3">
-                {Object.entries(quickLinksMap).map(([key, value]) =>
-                    <li key={key}>
-                      <a href={value}>{key}</a>
-                    </li>
-                )}
-              </ul>
-            </div>
-            {/*-------------Column 3---------------*/}
-            <div className="flex flex-col gap-8">
-              <p className="text-lg font-medium">
-                Discovery
-              </p>
-              <ul className="flex flex-col gap-3">
-                {Object.entries(discoveryMap).map(([key, value]) =>
-                    <li key={key}>
-                      <a href={value}>{key}</a>
-                    </li>
-                )}
-              </ul>
-            </div>
+          <div className="flex gap-4 md:gap-10 xl:gap-20 text-white">
+            {linkColumns.map(({title, links}, index) =>
+                <div key={index} className="flex flex-col gap-8">
+                  <p className="text-base sm:text-lg font-medium">
+                    {title}
+                  </p>
+                  <ul className="flex flex-col gap-3 text-white">
+                    {Object.entries(links).map(([key, value]) =>
+                        <li key={key}>
+                          <Link className="text-white text-sm sm:text-base" href={value}>{key}</Link>
+                        </li>
+                    )}
+                  </ul>
+                </div>
+            )}
           </div>
-          {/*-------------Column 4---------------*/}
+          {/*-------------Column *---------------*/}
           <div className="flex flex-col gap-4">
             <p className="text-lg font-medium">
               Subscribe to our <br/> Newsletter!
@@ -145,21 +149,13 @@ export default async function Footer() {
             </div>
           </div>
         </div>
-        <div className="bg-[#0B090A] text-[10px] sm:text-xs md:text-base w-full min-h-[50px] gap-2 flex justify-between items-center px-4 lg:px-28 text-[#AAAAAA]">
+        <div className="bg-[#0B090A] text-[10px] sm:text-xs md:text-base w-full min-h-[50px] gap-2 flex justify-between items-center px-3 md:px-5 xl:px-20 2xl:px28 text-[#AAAAAA]">
           <p>
-            2024 © DonorAuto – All rights reserved
+            2024 © Megasimetric SRL – All rights reserved
           </p>
-          <div className="flex gap-2 sm:gap-4 md:gap-10">
-            <a href="#">
-              Termeni și Condiții
-            </a>
-            <a href="#">
-              Confidențialitate
-            </a>
-            <a href="#">
-              Disclaimer
-            </a>
-          </div>
+          <Link target="_blank" className="text-[#AAAAAA] text-[10px] sm:text-xs md:text-base" href="https://barvyagency.com">
+            Powered by Barvy Agency
+          </Link>
         </div>
       </footer>
   );

@@ -18,9 +18,10 @@ import {useEffect, useState} from "react";
 const linksMap = {
   "/": "Acasă",
   "/services": "Servicii",
+  "/shop": "Magazin",
   "/subscriptions": "Abonamente",
   "/regions": "Regiuni",
-  "/about": "Despre noi",
+  "/about": "Despre Noi",
   "/contacts": "Contacte"
 }
 
