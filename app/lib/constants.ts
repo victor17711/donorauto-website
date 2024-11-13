@@ -30,7 +30,7 @@ export const serviceCardsArr = [
     title: "EVACUATOR",
     text: "EVACUARE AUTO",
     width: "w-[100%] md:w-[48%] lg:w-[38%]",
-    href: "/services/evacuation-car"
+    href: "/services/car-evacuation"
   },
   {
     image: "bg-[url(/car-wash-background.jpeg)]",
