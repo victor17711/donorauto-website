@@ -31,8 +31,6 @@ export default function RootNavbar() {
   const [scrollY, setScrollY] = useState(0);
   const [activePage, setActivePage] = useState<string | null>(null);
 
-  console.log(pathName);
-
   useEffect(() => {
     let activeLink: string | null = null;
 
