@@ -5,6 +5,20 @@ export type Review = {
   textContent: string
 }
 
+export interface CarDetails {
+  id: string,
+  price: string,
+  year: number,
+  brand: string,
+  transmission: string,
+  seats: number,
+  suitcases: number,
+  doors: number,
+  airConditioner: boolean,
+  facilities: string[],
+  images: string[]
+}
+
 export type CarTag = "popular" | "newCars" | "discount";
 
 export type CarCardType = {
