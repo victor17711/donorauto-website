@@ -39,3 +39,19 @@ export const CarTagFullName: Record<CarTag, string> = {
   "newCars": "New cars",
   "discount": "Reducere"
 }
+
+export interface BlogCard {
+  id: string,
+  title: string,
+  image: string,
+  createdAt: Date
+}
+
+export interface BlogDetails {
+  id: string,
+  title: string,
+  image: string,
+  content: string,
+  tags: string[],
+  createdAt: Date
+}
