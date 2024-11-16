@@ -1,13 +1,8 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import H2 from "@/app/_components/H2";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {Button} from "@nextui-org/react";
 import ApplicationsList from "@/app/(pages)/services/careers/_components/ApplicationsList";
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 const applicationsList = [
   {

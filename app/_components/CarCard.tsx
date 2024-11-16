@@ -1,8 +1,8 @@
-import {CarCardType, CarTagFullName} from "@/app/types";
+import {CarCardProps, CarTagFullName} from "@/app/types";
 import {Image} from "@nextui-org/image";
 
 interface Props{
-  item: CarCardType
+  item: CarCardProps
 }
 
 const CarTagDoc = {
@@ -20,7 +20,7 @@ const CarTagDoc = {
   }
 }
 
-function CarTag({tag}: {tag: CarCardType["tag"]}) {
+function CarTag({tag}: {tag: CarCardProps["tag"]}) {
 
   return <div className={`absolute left-4 bottom-4 md:bottom-8 md:left-8 z-10 rounded-default  w-[110px] h-[30px] md:w-[141px] md:h-[42px] font-medium
    flex items-center justify-center gap-[10px] text-xs md:text-base ${CarTagDoc[tag].class}`}

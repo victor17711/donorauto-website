@@ -1,10 +1,10 @@
-import {CarCardType} from "@/app/types";
+import {CarCardProps} from "@/app/types";
 import CarCard from "@/app/_components/CarCard";
 import {JSX} from 'react';
 
 type DivProps = JSX.IntrinsicElements["div"];
 interface Props extends DivProps{
-  items: CarCardType[]
+  items: CarCardProps[]
 }
 
 export default function CarCardsList({items, className, ...props}: Props) {

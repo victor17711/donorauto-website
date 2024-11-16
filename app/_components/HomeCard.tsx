@@ -1,7 +1,6 @@
 import {Image} from "@nextui-org/image";
 import {Button} from "@nextui-org/react";
-import {Plus_Jakarta_Sans} from "next/font/google";
-
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 interface Props{
   image: string,
@@ -10,11 +9,6 @@ interface Props{
   buttonText: string,
   extended?: boolean
 }
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['200', '300', '400', '500', '600', '700', '800']
-})
 
 export default async function HomeCard({image, imageAlt, buttonText, text, extended}: Props) {
 

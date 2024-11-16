@@ -1,4 +1,4 @@
-import {BlogCard as BlogCardType, CarCardType} from "@/app/types";
+import {BlogCardProps, CarCardProps, ShopCardProps} from "@/app/types";
 import {nanoid} from "nanoid";
 
 // Fillers
@@ -42,7 +42,7 @@ export const serviceCardsArr = [
   }
 ]
 
-export const carCardsArr: CarCardType[] = [
+export const carCardsArr: CarCardProps[] = [
   {
     id: "ughudha134",
     image: "https://s3-alpha-sig.figma.com/img/40fd/e850/3f04f4649de07ca9c0b9bb4c46dcec36?Expires=1731888000&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=I7PEJiHE3S4tFOePsVhyF0ajKXlSKW-7gPXOG21Zu3LX1gjoa5KxEsZl1WxvBKT~fNRj8KHJSt6fZ1g-vOllTFmyA93ei-0d3vmRHiVzWfbc8eJ0~nJUPHn164F1msZ725QrR1A2cu~TI~ybxTuTYmDJvSBxZ4-VK1ZnW-b4oWr1HSHatlGv2k6nvRi7W5FdT-ejjF~tneClJqwMDjm6sKn3-JgctwiKtGjUPEUsL7YmAMPtMTg851oz~R50hnEwFXITKmHkULiSyKBCiGlaF68l-ByjF2Qqu~LypAtUoUwwOE8c4CIExmF-UmmHgR46b32YYR-AITCUGUMgk3SoUw__",
@@ -129,7 +129,7 @@ export const carCardsArr: CarCardType[] = [
   },
 ];
 
-export const blogsArr: BlogCardType[] = [
+export const blogsArr: BlogCardProps[] = [
   {
     id: nanoid(),
     title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
@@ -149,3 +149,28 @@ export const blogsArr: BlogCardType[] = [
     createdAt: new Date()
   }
 ];
+
+export const shopCardsArr: ShopCardProps[] = [
+  {
+    id: nanoid(),
+    image: "https://s3-alpha-sig.figma.com/img/2953/688e/82c8abd0dca39a154d179409d76ee6db?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=aH~0x~TqFFZ~r-kKZPDAzENe418Rkm4xaZ0~nABgl1JV1-RZ6FKuYwXW0IgMZalWWbS2DeSGgAf0FlC12H~OpWEKoy9IR9jPRqIIiTRddUmQAV~EzTVWF9R9pLev2rUIOzbdnBTrGvbG4rTadu-DlmHvHXTwzYnj5B-BfrrFDaM9tr7ApRN-vqXtboW~rj24QQxEHj0RZnfhX~j63Q-Dyx7JqFoAskSAB8vJBetyDhVaoCiUwu1OqEHwfHClq7XA32~3bGeB7n0KecR3XpMSQYUshvwNF0bMZGEN63MM4TvblLbdj~dDaKrhLyKOOICI9ixli1nxoKN-Por-nrxWYQ__",
+    title: "Lorem ipsum dolor sit",
+    price: 2999,
+    priceWithDiscount: 1999,
+    category: "Category"
+  },
+  {
+    id: nanoid(),
+    image: "https://s3-alpha-sig.figma.com/img/0ee1/d96d/d2ea1ef9203a454c01d624900c3ef713?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=mJKAS5DA9~R8G8b666DRJJNiU1apihr2azHcVTdTRUtcI6lypNy5F8EORDrk6hLxMmUDDLP9HLWcaY6eg1M0WWZ1m4ADa7gcp53~FnZPMPoXMSiXZipmCRBqDVQexbIOPwAIotgy3Rd-RsqJLVcKwSWExgC5cepcZ~4LeiO1-9UooL1JV1CGDQw9kZkyIdNcyFOxmFhwSfW1T8Vn~N45-XdkjMBbZbOKNEHRQQQW0t-BplsRvyPlA~-2j3TQHmBR3-APSliTe9TI5FVx6H-igMvpjOYf2iIVwbS~5kyOuYyV3RLsfoQOnsecPLLYi~xGkRYP0bfMCSE7eORZIVt43A__",
+    title: "Lorem ipsum dolor sit",
+    price: 2999,
+    category: "Category"
+  },
+  {
+    id: nanoid(),
+    image: "https://s3-alpha-sig.figma.com/img/0ee1/d96d/d2ea1ef9203a454c01d624900c3ef713?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=mJKAS5DA9~R8G8b666DRJJNiU1apihr2azHcVTdTRUtcI6lypNy5F8EORDrk6hLxMmUDDLP9HLWcaY6eg1M0WWZ1m4ADa7gcp53~FnZPMPoXMSiXZipmCRBqDVQexbIOPwAIotgy3Rd-RsqJLVcKwSWExgC5cepcZ~4LeiO1-9UooL1JV1CGDQw9kZkyIdNcyFOxmFhwSfW1T8Vn~N45-XdkjMBbZbOKNEHRQQQW0t-BplsRvyPlA~-2j3TQHmBR3-APSliTe9TI5FVx6H-igMvpjOYf2iIVwbS~5kyOuYyV3RLsfoQOnsecPLLYi~xGkRYP0bfMCSE7eORZIVt43A__",
+    title: "Lorem ipsum dolor sit",
+    price: 2999,
+    category: "Category"
+  }
+]

@@ -1,7 +1,6 @@
 "use client"
 
 import SectionWrapper from "@/app/_components/SectionWrapper";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {Button, DatePicker, Divider, Select, SelectItem, Slider, SliderValue, TimeInput} from "@nextui-org/react";
 import {IoIosArrowDown} from "react-icons/io";
 import {getLocalTimeZone, today} from "@internationalized/date";
@@ -11,11 +10,7 @@ import {Image} from "@nextui-org/image";
 import CarCardsList from "@/app/_components/CarCardsList";
 import {carCardsArr} from "@/app/lib/constants";
 import {CarTag} from "@/app/types";
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500', '600', '700']
-})
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 const moldovaCities = [
   "Chișinău",

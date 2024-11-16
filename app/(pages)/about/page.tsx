@@ -2,15 +2,10 @@ import SectionWrapper from "@/app/_components/SectionWrapper";
 import H2 from "@/app/_components/H2";
 import {Image} from "@nextui-org/image";
 import PredHeader from "@/app/_components/PredHeader";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {FaCheckCircle} from "react-icons/fa";
 import {Button} from "@nextui-org/react";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 export default function Page() {
 

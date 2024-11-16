@@ -1,13 +1,8 @@
 "use client"
 
 import {Button, ButtonProps} from "@nextui-org/react";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {Link} from "@nextui-org/link";
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 export default function ApplyButton({children, ...props}: ButtonProps) {
 

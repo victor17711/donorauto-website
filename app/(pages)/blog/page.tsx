@@ -1,12 +1,12 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
-import {BlogCard as BlogCardType} from "@/app/types";
+import {BlogCardProps} from "@/app/types";
 import {nanoid} from "nanoid";
 import BlogCardsList from "@/app/(pages)/blog/_components/BlogCardsList";
 import {blogsArr} from "@/app/lib/constants";
 
 // Multiplying the blogs array thrice
-const blogsArrFill: BlogCardType[] = Array(3)
+const blogsArrFill: BlogCardProps[] = Array(3)
     .fill(blogsArr)
     .flat()
     .map(item => ({...item, id: nanoid()}));

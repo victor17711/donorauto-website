@@ -1,7 +1,6 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
-import {CarDetails} from "@/app/types";
-import {Plus_Jakarta_Sans} from "next/font/google";
+import {CarDetailsProps} from "@/app/types";
 import {Divider} from "@nextui-org/react";
 import {Image} from "@nextui-org/image";
 import PriceCalculatorForm from "@/app/(pages)/services/rent/[id]/_components/PriceCalculatorForm";
@@ -11,13 +10,14 @@ import H2 from "@/app/_components/H2";
 import {FaCheckCircle} from "react-icons/fa";
 import CarCardsList from "@/app/_components/CarCardsList";
 import {carCardsArr} from "@/app/lib/constants";
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 
 interface Props{
   params: {id: string}
 }
 
-const carDetails: CarDetails = {
+const carDetails: CarDetailsProps = {
   id: "io930IF9",
   brand: "Skoda",
   doors: 4,
@@ -43,7 +43,7 @@ const carDetails: CarDetails = {
 const carDetailsCard: {
   icon: string,
   title: string,
-  key: (keyof CarDetails)
+  key: (keyof CarDetailsProps)
 }[] = [
   {
     icon: "/icon-car-door.svg",
@@ -76,11 +76,6 @@ const carDetailsCard: {
     key: "suitcases"
   }
 ]
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
 
 export default async function Page({}: Props) {
   

@@ -1,6 +1,6 @@
 "use client"
 
-import {CarCardType} from "@/app/types";
+import {CarCardProps} from "@/app/types";
 import PredHeader from "@/app/_components/PredHeader";
 import H2 from "@/app/_components/H2";
 import {Button} from "@nextui-org/react";
@@ -10,7 +10,7 @@ import {useState} from "react";
 import {Link} from "@nextui-org/link";
 
 interface Props{
-  items: CarCardType[]
+  items: CarCardProps[]
 }
 
 const carTypeArr = ["All", "Popular", "Rent"] as const;

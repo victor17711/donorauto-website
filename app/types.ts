@@ -5,7 +5,7 @@ export type Review = {
   textContent: string
 }
 
-export interface CarDetails {
+export interface CarDetailsProps {
   id: string,
   price: string,
   year: number,
@@ -21,7 +21,7 @@ export interface CarDetails {
 
 export type CarTag = "popular" | "newCars" | "discount";
 
-export type CarCardType = {
+export type CarCardProps = {
   id: string,
   image: string,
   price: string,
@@ -40,18 +40,37 @@ export const CarTagFullName: Record<CarTag, string> = {
   "discount": "Reducere"
 }
 
-export interface BlogCard {
+export interface BlogCardProps {
   id: string,
   title: string,
   image: string,
   createdAt: Date
 }
 
-export interface BlogDetails {
+export interface BlogDetailsProps {
   id: string,
   title: string,
   image: string,
   content: string,
   tags: string[],
   createdAt: Date
+}
+
+export interface ShopCardProps {
+  id: string,
+  image: string,
+  category: string,
+  title: string,
+  price: number,
+  priceWithDiscount?: number
+}
+
+export interface ShopDetailsProps {
+  id: string,
+  images: string[],
+  category: string,
+  title: string,
+  price: number,
+  description: string,
+  shippingAndDelivery: string
 }

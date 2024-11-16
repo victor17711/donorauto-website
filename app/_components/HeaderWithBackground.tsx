@@ -18,7 +18,7 @@ export default function HeaderWithBackground({children, className, background, s
      >
        <div className="absolute top-0 left-0 inset-0 bg-black/60"></div>
        <div className="flex flex-col items-center justify-center gap-3 relative z-10 h-full">
-         <H2 className="w-full lg:w-2/3">
+         <H2 className="w-full lg:w-7/9">
            {children}
          </H2>
          {subtitle && subtitle}

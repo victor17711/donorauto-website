@@ -1,23 +1,22 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
-import {BlogDetails} from "@/app/types";
+import {BlogDetailsProps} from "@/app/types";
 import {nanoid} from "nanoid";
 import {FiCalendar} from "react-icons/fi";
 import {formatDate} from "@/app/lib/utils/formatDate";
 import {Image} from "@nextui-org/image";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {Button, Divider} from "@nextui-org/react";
 import {Link} from "@nextui-org/link";
 import {FaFacebookF, FaLinkedinIn, FaWhatsapp} from "react-icons/fa";
 import BlogCardsList from "@/app/(pages)/blog/_components/BlogCardsList";
 import {blogsArr} from "@/app/lib/constants";
-
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 interface Props{
   params: {id: string}
 }
 
-const blogDetails: BlogDetails = {
+const blogDetails: BlogDetailsProps = {
   id: nanoid(),
   title: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
   image: "https://s3-alpha-sig.figma.com/img/3ca8/a21f/eaff6e90f644115feaf0bc9d0dfe05ae?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=OwM0IN8XMk0L4qFosPYn-~L8gTaP6axvSUNrD0d~m8ryraaVfxwz~sYCki~JJUWkWZ3KeXm-qwwhW~GOaQikta9AvX077ukshUd70mcMzZIaSurNuV-jNSsGjEIkTv0CMD9BwnCfpfn3t9KVEZJbO3xve0u2fo5TzK1ujCLQRI3o8zuPYn1NKgj7bC3zHXwF6wJuywTY5bvK2O-LeRkZZSkLSIHFSu0~lMMrRp6NZFmoMs9THq3QmqNlD76eYC8DjZEoDrsbN2nqe~XjRlydxB7fleX69OkgU9FpyLtL85M2KDnm3BJ1zUdIIME1nY4OS-YgkSC8wDLe46UN4BWuqQ__",
@@ -26,16 +25,11 @@ const blogDetails: BlogDetails = {
   tags: ["Cars", "Rent", "Buy", "Engine"]
 }
 
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
-
 export default async function Page({}: Props) {
 
  return (
      <>
-       <SectionWrapper>
+       <SectionWrapper className="mt-10">
          <HeaderWithBackground
              background="bg-[url(/insurance-background.png)]"
              subtitle={

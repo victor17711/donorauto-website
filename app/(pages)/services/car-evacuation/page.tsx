@@ -1,7 +1,6 @@
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import {Image} from "@nextui-org/image";
-import {Plus_Jakarta_Sans} from "next/font/google";
 import {Button} from "@nextui-org/react";
 import {RxArrowTopRight} from "react-icons/rx";
 import {FiPhoneCall} from "react-icons/fi";
@@ -9,6 +8,7 @@ import PredHeader from "@/app/_components/PredHeader";
 import H2 from "@/app/_components/H2";
 import {FaCheckCircle} from "react-icons/fa";
 import FaqAccordion from "@/app/(pages)/services/car-evacuation/_components/FaqAccordion";
+import {plusJakartaSansFont} from "@/app/lib/fonts";
 
 const tarrifeCards = [
   {
@@ -83,11 +83,6 @@ const FAQ = [
         "velen fermen morbinetion consesua the risus consequation the porttiton."
   }
 ]
-
-const plusJakartaSansFont = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['500']
-})
 
 export default async function Page() {
 

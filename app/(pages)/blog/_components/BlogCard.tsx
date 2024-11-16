@@ -1,6 +1,6 @@
 "use client"
 
-import {type BlogCard} from "@/app/types";
+import {type BlogCardProps} from "@/app/types";
 import {Image} from "@nextui-org/image";
 import {FiCalendar} from "react-icons/fi";
 import {formatDate} from "@/app/lib/utils/formatDate";
@@ -8,7 +8,7 @@ import {RxArrowTopRight} from "react-icons/rx";
 import {Link, LinkProps} from "@nextui-org/link";
 
 interface Props extends LinkProps {
-  item: BlogCard
+  item: BlogCardProps
 }
 
 export default function BlogCard({item, className, ...props}: Props) {
