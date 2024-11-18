@@ -98,6 +98,7 @@ export default async function Footer() {
               Subscribe to our <br/> Newsletter!
             </p>
             <Input
+                aria-label="email adress"
                 placeholder="Email Address"
                 classNames={{
                   inputWrapper: "px-2 bg-white",

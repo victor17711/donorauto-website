@@ -17,6 +17,7 @@ export default function ShopFilters({className, ...props}: Props) {
           {...props}
       >
         <Input
+            aria-label="search"
             placeholder="Caută..."
             classNames={{
               input: "placeholder:text-[#9C9C9C] text-lg md:text-xl bg-black placeholder:font-semibold placeholder:text-lg placeholder:md:text-xl bg-transparent",
@@ -28,6 +29,7 @@ export default function ShopFilters({className, ...props}: Props) {
         <div className="text-lg md:text-xl font-semibold text-white">
           <p className="ml-1">Filtru</p>
           <Select
+              aria-label="category"
               placeholder="Categorie"
               variant="underlined"
               size="sm"
@@ -43,6 +45,7 @@ export default function ShopFilters({className, ...props}: Props) {
             )}
           </Select>
           <Select
+              aria-label="brand"
               placeholder="Marca"
               variant="underlined"
               size="sm"
@@ -58,6 +61,7 @@ export default function ShopFilters({className, ...props}: Props) {
             )}
           </Select>
           <Select
+              aria-label="type"
               placeholder="Tip"
               variant="underlined"
               size="sm"

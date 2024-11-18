@@ -87,7 +87,7 @@ export default function ShopImageSlider({ images, className, ...props }: Props) 
         {/* Thumbnails */}
         <div
             style={{
-              gridTemplateColumns: `repeat(${totalSlides}, minmax(0, 1fr));`
+              gridTemplateColumns: `repeat(${totalSlides}, minmax(0, 1fr))`
             }}
             className="grid gap-1 md:gap-3 mt-4"
         >
