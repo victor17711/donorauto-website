@@ -1,5 +1,6 @@
 import {BlogCardProps, CarCardProps, ShopCardProps} from "@/app/types";
 import {nanoid} from "nanoid";
+import {carServiceLink, carWashLink} from "@/app/lib/links";
 
 // Fillers
 
@@ -24,7 +25,7 @@ export const serviceCardsArr = [
     title: "SERVICE",
     text: "AUTO SERVICE",
     width: "w-[100%] md:w-[48%] lg:w-[38%]",
-    href: "/services/car-service"
+    href: carServiceLink
   },
   {
     image: "bg-[url(/evacuator-background.png)]",
@@ -38,7 +39,7 @@ export const serviceCardsArr = [
     title: "SPĂLĂTORIE",
     text: "AUTO SPĂLĂTORIE",
     width: "w-[100%] lg:w-[58%]",
-    href: "/services/car-wash"
+    href: carWashLink
   }
 ]
 

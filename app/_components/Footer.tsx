@@ -4,7 +4,7 @@ import {MdOutlineEmail} from "react-icons/md";
 import {Button, Input} from "@nextui-org/react";
 import {FaFacebookF, FaInstagram, FaLinkedinIn} from "react-icons/fa";
 import {Link} from "@nextui-org/link";
-import {termsLink} from "@/app/lib/links";
+import {carServiceLink, carWashLink, cookiesLink, termsLink} from "@/app/lib/links";
 
 const linkColumns = [
   {
@@ -21,9 +21,9 @@ const linkColumns = [
     title: "Servicii oferite",
     links: {
       "Chirie auto": "/services/rent",
-      "Evacuator": "/services/evacuation-car",
-      "Service auto": "/services/car-service",
-      "Spălătorie auto": "/services/car-wash",
+      "Evacuator": "/services/car-evacuation",
+      "Service auto": carServiceLink,
+      "Spălătorie auto": carWashLink,
       "Asigurare": "/services/insurance",
     }
   },
@@ -33,8 +33,8 @@ const linkColumns = [
       "Despre Noi": "/about",
       "Contacte": "/contacts",
       "Termeni şi condiţii": termsLink,
-      "Politica Cookie": "#",
-      "Disclaimer": "#"
+      "Politica Cookie": cookiesLink,
+      "Cariere": "/services/careers"
     }
   }
 ]
@@ -79,7 +79,13 @@ export default async function Footer() {
                   <ul className="flex flex-col gap-3 text-white">
                     {Object.entries(links).map(([key, value]) =>
                         <li key={key}>
-                          <Link className="text-white text-sm sm:text-base" href={value}>{key}</Link>
+                          <Link
+                              className="text-white text-sm sm:text-base"
+                              href={value}
+                              target={value.startsWith("http") ? "_blank" : "_self"}
+                          >
+                            {key}
+                          </Link>
                         </li>
                     )}
                   </ul>

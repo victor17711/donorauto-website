@@ -7,6 +7,7 @@ import {Button, Checkbox, Input, Textarea} from "@nextui-org/react";
 import {z} from "zod";
 import {contactSchema} from "@/app/lib/utils/zodSchemas";
 import {Link} from "@nextui-org/link";
+import {termsLink} from "@/app/lib/links";
 
 type ContactFormType = z.infer<typeof contactSchema>;
 type Props = JSX.IntrinsicElements["form"];
@@ -112,7 +113,7 @@ export default function ContactsForm({className, ...props}: Props) {
                      {...field}
                  >
                    Accept
-                   <Link href="#" className="cursor-pointer underline text-[18px] font-medium mx-1">
+                   <Link href={termsLink} className="cursor-pointer underline text-[18px] font-medium mx-1">
                      Termenii și Condițiile
                    </Link>
                     acestui website

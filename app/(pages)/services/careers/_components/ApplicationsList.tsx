@@ -20,7 +20,7 @@ type Application = {
   description: string
 }
 
-interface Props extends AccordionProps {
+interface Props extends Omit<AccordionProps, 'children'> {
   applications: Application[]
 }
 
@@ -72,6 +72,7 @@ export default function ApplicationsList({applications, className, ...props}: Pr
            isOpen={isOpen}
            size="2xl"
            onOpenChange={onOpenChange}
+           scrollBehavior="outside"
            classNames={{
              base: "rounded-default bg-white text-black py-1 md:px-6",
              header: "font-semibold text-[32px] md:text-[44px]",
@@ -84,7 +85,7 @@ export default function ApplicationsList({applications, className, ...props}: Pr
                  <ModalHeader className="flex flex-col gap-1">
                    Trimite cererea acum!
                  </ModalHeader>
-                 <ModalBody className="gap-4 md:gap-[30px] mb-7">
+                 <ModalBody className="gap-3 md:gap-5 mb-5">
                    <Input
                       variant="bordered"
                       label="Nume..."
@@ -125,7 +126,7 @@ export default function ApplicationsList({applications, className, ...props}: Pr
                    <Button
                        as="label"
                        size="lg"
-                       className="bg-primary !text-white font-bold text-2xl md:text-[32px] rounded-default self-end py-8"
+                       className="bg-primary !text-white font-bold text-2xl md:text-[28px] rounded-default self-end py-6"
                    >
                      Încarcă CV
                      <input
@@ -138,7 +139,7 @@ export default function ApplicationsList({applications, className, ...props}: Pr
                    <Button
                        onPress={onClose}
                        size="lg"
-                       className="bg-black !text-white font-bold text-2xl md:text-[32px] rounded-default w-full py-8"
+                       className="bg-black !text-white font-bold text-2xl md:text-[28px] rounded-default w-full py-6"
                    >
                      Trimite
                    </Button>

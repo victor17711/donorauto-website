@@ -23,8 +23,9 @@ export default function CarServiceCards({className, items, ...props}: Props) {
         {items.map((item, index) =>
             <Link
                 key={index}
-               href={item.href}
-               className={`flex flex-col justify-end px-4 py-7 gap-3 text-white relative rounded-default cursor-pointer ${item.image} ${item.width} bg-center h-[320px] bg-cover duration-200 transition-opacity hover:opacity-85`}
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : "_self"}
+                className={`flex flex-col justify-end px-4 py-7 gap-3 text-white relative rounded-default cursor-pointer ${item.image} ${item.width} bg-center h-[320px] bg-cover duration-200 transition-opacity hover:opacity-85`}
             >
               <p className={`relative z-10 text-4xl font-semibold opacity-60 ${item.titleClass || "xl:text-[57px]"}`}>
                 {item.title}
