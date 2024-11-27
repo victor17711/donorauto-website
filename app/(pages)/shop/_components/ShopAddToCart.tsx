@@ -9,7 +9,7 @@ interface Props extends DivProps{
   id: string
 }
 
-export default function ShopAddToCart({className, id, ...props}: Props) {
+export default function ShopAddToCart({className, ...props}: Props) {
   const [number, setNumber] = useState(0);
 
   const onDecrease = () => {

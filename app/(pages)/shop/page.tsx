@@ -18,7 +18,7 @@ export default async function Page() {
       Magazin
     </HeaderWithBackground>
     <div className="flex flex-col md:flex-row gap-10 md:gap-[3%] mt-10 items-start">
-      <ShopFilters className="w-full md:w-[35%]" />
+      <ShopFilters className="w-full md:w-[35%] md:sticky md:top-24" />
       <ShopCardsList
           items={shopCardsFill}
           className="w-full"

@@ -8,7 +8,6 @@ import TestimonialsSlider from "@/app/_components/TestimonialsSlider";
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import {Review} from "@/app/types";
 import {useState} from "react";
-import Ellipse from "@/app/_components/Ellipse";
 
 interface Props{
   reviews: Review[]

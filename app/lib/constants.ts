@@ -154,7 +154,7 @@ export const blogsArr: BlogCardProps[] = [
 export const shopCardsArr: ShopCardProps[] = [
   {
     id: nanoid(),
-    image: "https://s3-alpha-sig.figma.com/img/2953/688e/82c8abd0dca39a154d179409d76ee6db?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=aH~0x~TqFFZ~r-kKZPDAzENe418Rkm4xaZ0~nABgl1JV1-RZ6FKuYwXW0IgMZalWWbS2DeSGgAf0FlC12H~OpWEKoy9IR9jPRqIIiTRddUmQAV~EzTVWF9R9pLev2rUIOzbdnBTrGvbG4rTadu-DlmHvHXTwzYnj5B-BfrrFDaM9tr7ApRN-vqXtboW~rj24QQxEHj0RZnfhX~j63Q-Dyx7JqFoAskSAB8vJBetyDhVaoCiUwu1OqEHwfHClq7XA32~3bGeB7n0KecR3XpMSQYUshvwNF0bMZGEN63MM4TvblLbdj~dDaKrhLyKOOICI9ixli1nxoKN-Por-nrxWYQ__",
+    image: "/car-image.jpeg",
     title: "Lorem ipsum dolor sit",
     price: 2999,
     priceWithDiscount: 1999,
@@ -162,14 +162,14 @@ export const shopCardsArr: ShopCardProps[] = [
   },
   {
     id: nanoid(),
-    image: "https://s3-alpha-sig.figma.com/img/0ee1/d96d/d2ea1ef9203a454c01d624900c3ef713?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=mJKAS5DA9~R8G8b666DRJJNiU1apihr2azHcVTdTRUtcI6lypNy5F8EORDrk6hLxMmUDDLP9HLWcaY6eg1M0WWZ1m4ADa7gcp53~FnZPMPoXMSiXZipmCRBqDVQexbIOPwAIotgy3Rd-RsqJLVcKwSWExgC5cepcZ~4LeiO1-9UooL1JV1CGDQw9kZkyIdNcyFOxmFhwSfW1T8Vn~N45-XdkjMBbZbOKNEHRQQQW0t-BplsRvyPlA~-2j3TQHmBR3-APSliTe9TI5FVx6H-igMvpjOYf2iIVwbS~5kyOuYyV3RLsfoQOnsecPLLYi~xGkRYP0bfMCSE7eORZIVt43A__",
+    image: "/car-image.jpeg",
     title: "Lorem ipsum dolor sit",
     price: 2999,
     category: "Category"
   },
   {
     id: nanoid(),
-    image: "https://s3-alpha-sig.figma.com/img/0ee1/d96d/d2ea1ef9203a454c01d624900c3ef713?Expires=1732492800&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=mJKAS5DA9~R8G8b666DRJJNiU1apihr2azHcVTdTRUtcI6lypNy5F8EORDrk6hLxMmUDDLP9HLWcaY6eg1M0WWZ1m4ADa7gcp53~FnZPMPoXMSiXZipmCRBqDVQexbIOPwAIotgy3Rd-RsqJLVcKwSWExgC5cepcZ~4LeiO1-9UooL1JV1CGDQw9kZkyIdNcyFOxmFhwSfW1T8Vn~N45-XdkjMBbZbOKNEHRQQQW0t-BplsRvyPlA~-2j3TQHmBR3-APSliTe9TI5FVx6H-igMvpjOYf2iIVwbS~5kyOuYyV3RLsfoQOnsecPLLYi~xGkRYP0bfMCSE7eORZIVt43A__",
+    image: "/car-image.jpeg",
     title: "Lorem ipsum dolor sit",
     price: 2999,
     category: "Category"

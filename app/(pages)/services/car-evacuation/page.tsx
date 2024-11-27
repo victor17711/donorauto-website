@@ -91,8 +91,8 @@ export default async function Page() {
    <HeaderWithBackground background="bg-[url(/evacuator-background.png)]">
      Evacuator
    </HeaderWithBackground>
-   <div className="flex flex-col md:flex-row gap-8 mt-14">
-    <div className="flex flex-col items-center justify-center h-[440px] rounded-default bg-[#252525] p-8 gap-6 md:min-w-[35%] text-center">
+   <div className="flex flex-col md:flex-row gap-8 mt-14 items-start">
+    <div className="flex flex-col items-center justify-center h-[440px] rounded-default bg-[#252525] p-8 gap-6 md:min-w-[35%] text-center md:sticky md:top-[90px]">
       <Image src="/communication.svg" alt="communication" />
       <p className="font-semibold text-[34px]">
         Ai nevoie de ajutor ?

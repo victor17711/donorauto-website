@@ -26,7 +26,12 @@ interface Props extends Omit<AccordionProps, 'children'> {
 
 export default function ApplicationsList({applications, className, ...props}: Props) {
   const [selected, setSelected] = useState<number>();
-  const {isOpen, onOpen, onOpenChange} = useDisclosure();
+  const {isOpen, onOpen, onOpenChange, onClose} = useDisclosure();
+
+  const onSubmit = () => {
+    onClose();
+    console.log(selected);
+  }
 
  return (
      <>
@@ -67,85 +72,79 @@ export default function ApplicationsList({applications, className, ...props}: Pr
          </Accordion>
        </div>
        <Modal
-           placement="center"
+           scrollBehavior="outside"
            backdrop="blur"
            isOpen={isOpen}
-           size="2xl"
+           size="xl"
            onOpenChange={onOpenChange}
-           scrollBehavior="outside"
            classNames={{
-             base: "rounded-default bg-white text-black py-1 md:px-6",
-             header: "font-semibold text-[32px] md:text-[44px]",
+             wrapper: "items-end sm:items-center md:items-center",
+             base: "rounded-default bg-white text-black py-1 md:px-4 my-0",
              closeButton: "top-6 right-3 text-white bg-black p-1 text-3xl"
            }}
        >
          <ModalContent>
-           {(onClose) => (
-               <>
-                 <ModalHeader className="flex flex-col gap-1">
-                   Trimite cererea acum!
-                 </ModalHeader>
-                 <ModalBody className="gap-3 md:gap-5 mb-5">
-                   <Input
-                      variant="bordered"
-                      label="Nume..."
-                      size="lg"
-                      classNames={{
-                        inputWrapper: "rounded-default px-4 md:px-8 border-3",
-                        label: "text-2xl md:text-[32px] text-black"
-                      }}
-                   />
-                   <Input
-                       variant="bordered"
-                       label="Telefon..."
-                       size="lg"
-                       classNames={{
-                         inputWrapper: "rounded-default px-4 md:px-8 border-3",
-                         label: "text-2xl md:text-[32px] text-black"
-                       }}
-                   />
-                   <Input
-                       variant="bordered"
-                       label="Prenume..."
-                       size="lg"
-                       classNames={{
-                         inputWrapper: "rounded-default px-4 md:px-8 border-3",
-                         label: "text-2xl md:text-[32px] text-black"
-                       }}
-                   />
-                   <Textarea
-                       variant="bordered"
-                       label="Mesaj..."
-                       size="lg"
-                       minRows={4}
-                       classNames={{
-                         inputWrapper: "rounded-default px-4 md:px-8 border-3",
-                         label: "text-2xl md:text-[32px] text-black"
-                       }}
-                   />
-                   <Button
-                       as="label"
-                       size="lg"
-                       className="bg-primary !text-white font-bold text-2xl md:text-[28px] rounded-default self-end py-6"
-                   >
-                     Încarcă CV
-                     <input
-                         type="file"
-                         className="hidden"
-                     />
-                   </Button>
-                 </ModalBody>
-                 <ModalFooter>
-                   <Button
-                       onPress={onClose}
-                       size="lg"
-                       className="bg-black !text-white font-bold text-2xl md:text-[28px] rounded-default w-full py-6"
-                   >
-                     Trimite
-                   </Button>
-                 </ModalFooter>
-               </>
-           )}
+           <ModalHeader className="flex flex-col gap-1 text-xl md:text-3xl">
+             Trimite cererea acum!
+           </ModalHeader>
+           <ModalBody className="gap-2 md:gap-3 mb-3">
+             <Input
+                variant="bordered"
+                label="Nume..."
+                size="sm"
+                classNames={{
+                  inputWrapper: "rounded-default px-4 border-2",
+                  label: "text-lg md:text-xl text-black"
+                }}
+             />
+             <Input
+                 variant="bordered"
+                 label="Telefon..."
+                 size="sm"
+                 classNames={{
+                   inputWrapper: "rounded-default px-4 border-2",
+                   label: "text-lg md:text-xl text-black"
+                 }}
+             />
+             <Input
+                 variant="bordered"
+                 label="Prenume..."
+                 size="sm"
+                 classNames={{
+                   inputWrapper: "rounded-default px-4 border-2",
+                   label: "text-lg md:text-xl text-black"
+                 }}
+             />
+             <Textarea
+                 variant="bordered"
+                 label="Mesaj..."
+                 size="sm"
+                 classNames={{
+                   inputWrapper: "rounded-default px-4 border-2",
+                   label: "text-lg md:text-xl text-black"
+                 }}
+             />
+             <Button
+                 as="label"
+                 size="lg"
+                 className="bg-primary !text-white font-medium text-lg md:text-xl rounded-default self-end py-4"
+             >
+               Încarcă CV
+               <input
+                   type="file"
+                   className="hidden"
+               />
+             </Button>
+           </ModalBody>
+           <ModalFooter>
+             <Button
+                 onPress={onSubmit}
+                 size="lg"
+                 className="bg-black !text-white font-medium text-lg md:text-xl rounded-default w-full py-4"
+             >
+               Trimite
+             </Button>
+           </ModalFooter>
          </ModalContent>
        </Modal>
      </>

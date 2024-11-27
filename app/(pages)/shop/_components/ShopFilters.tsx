@@ -1,13 +1,24 @@
 "use client"
 
 import {JSX} from "react";
-import {Divider, Input, Select, SelectItem} from "@nextui-org/react";
+import {Accordion, AccordionItem, Divider, Input, Listbox, ListboxItem} from "@nextui-org/react";
 
 type Props = JSX.IntrinsicElements["div"];
 
-const categories = Array(4).fill("").map((_, index) => `Categoria ${index + 1}`);
-const brands = Array(4).fill("").map((_, index) => `Marca ${index + 1}`);
-const types = Array(4).fill("").map((_, index) => `Tipul ${index + 1}`);
+const filters = [
+  {
+    title: "Categoria",
+    keys: Array(4).fill("").map((_, index) => `Categoria ${index + 1}`)
+  },
+  {
+    title: "Marca",
+    keys: Array(4).fill("").map((_, index) => `Marca ${index + 1}`)
+  },
+  {
+    title: "Tipul",
+    keys: Array(4).fill("").map((_, index) => `Tipul ${index + 1}`)
+  }
+]
 
 export default function ShopFilters({className, ...props}: Props) {
 
@@ -28,54 +39,33 @@ export default function ShopFilters({className, ...props}: Props) {
         <Divider className="w-[97%] mx-auto bg-white/30"/>
         <div className="text-lg md:text-xl font-semibold text-white">
           <p className="ml-1">Filtru</p>
-          <Select
-              aria-label="category"
-              placeholder="Categorie"
-              variant="underlined"
-              size="sm"
-              classNames={{
-                trigger: "border-none",
-                value: "text-lg md:text-xl font-semibold text-white"
-              }}
+          <Accordion
+              className="p-2"
+            showDivider={false}
           >
-            {categories.map(category =>
-              <SelectItem key={category}>
-                {category}
-              </SelectItem>
+            {filters.map(filter =>
+              <AccordionItem
+                  key={filter.title}
+                  title={filter.title}
+                  aria-label={filter.title}
+                  classNames={{
+                    trigger: "py-1 mx-[-4px]",
+                    indicator: "text-white",
+                    content: "p-0"
+                  }}
+              >
+                <Listbox
+                  selectionMode="multiple"
+                >
+                  {filter.keys.map(key =>
+                    <ListboxItem key={key}>
+                      {key}
+                    </ListboxItem>
+                  )}
+                </Listbox>
+              </AccordionItem>
             )}
-          </Select>
-          <Select
-              aria-label="brand"
-              placeholder="Marca"
-              variant="underlined"
-              size="sm"
-              classNames={{
-                trigger: "border-none",
-                value: "text-lg md:text-xl font-semibold text-white"
-              }}
-          >
-            {brands.map(brand =>
-                <SelectItem key={brand}>
-                  {brand}
-                </SelectItem>
-            )}
-          </Select>
-          <Select
-              aria-label="type"
-              placeholder="Tip"
-              variant="underlined"
-              size="sm"
-              classNames={{
-                trigger: "border-none",
-                value: "text-lg md:text-xl font-semibold text-white"
-              }}
-          >
-            {types.map(type =>
-                <SelectItem key={type}>
-                  {type}
-                </SelectItem>
-            )}
-          </Select>
+          </Accordion>
         </div>
       </div>
   );
