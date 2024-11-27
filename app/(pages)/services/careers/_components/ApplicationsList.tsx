@@ -75,11 +75,10 @@ export default function ApplicationsList({applications, className, ...props}: Pr
            scrollBehavior="outside"
            backdrop="blur"
            isOpen={isOpen}
-           size="xl"
            onOpenChange={onOpenChange}
            classNames={{
-             wrapper: "items-end sm:items-center md:items-center",
-             base: "rounded-default bg-white text-black py-1 md:px-4 my-0",
+             wrapper: "items-center sm:items-center md:items-center",
+             base: "rounded-default bg-white text-black my-0",
              closeButton: "top-6 right-3 text-white bg-black p-1 text-3xl"
            }}
        >
