@@ -9,88 +9,96 @@ import TestimonialsSection from "@/app/_components/TestimonialsSection";
 import LatestCarsSection from "@/app/_components/LatestCarsSection";
 import Ellipse from "@/app/_components/Ellipse";
 import {carCardsArr} from "@/app/lib/constants";
+import React from "react";
+import Link from "next/link";
 
 const servicesArr = [
   {
     image: "/tow-truck.svg",
-    imageAlt: "tow truck",
-    text: "Easy way to rent a car at a low price",
-    buttonText: "Evacuator"
+    imageAlt: "Evacuator Auto",
+    text: "Servicii rapide și sigure de tractare",
+    buttonText: "Evacuator",
+    buttonLink: "/services/car-evacuation",
   },
   {
     image: "/tow-truckd.svg",
-    imageAlt: "tow truckd",
-    text: "Easy way to rent a car at a low price",
-    buttonText: "Detalii"
+    imageAlt: "Asigurări Auto",
+    text: "Asigurări RCA și CASCO personalizate",
+    buttonText: "Detalii",
+    buttonLink: "/services/insurance",
   },
   {
     image: "/key.svg",
-    imageAlt: "key",
-    text: "Easy way to rent a car at a low price",
+    imageAlt: "Chirie Auto",
+    text: "Închirieri auto accesibile pentru toți",
     buttonText: "Arendează maşina",
-    extended: true
+    buttonLink: "/services/rent",
+    extended: true,
   },
   {
     image: "/service.svg",
-    imageAlt: "service",
-    text: "Easy way to rent a car at a low price",
+    imageAlt: "Service Auto",
+    text: "Reparații și întreținere auto profesionale",
     buttonText: "Detalii",
-    extended: true
+    buttonLink: "https://donorauto-autoservice.md/wp/",
+    extended: true,
   },
   {
     image: "/tow-truck.svg",
-    imageAlt: "tow truck",
-    text: "Easy way to rent a car at a low price",
-    buttonText: "Rental Car"
+    imageAlt: "Tractari Mașini",
+    text: "Tractare eficientă pentru orice situație",
+    buttonText: "Rental Car",
+    buttonLink: "/services/rent/details",
   },
   {
     image: "/tow-truckd.svg",
-    imageAlt: "tow truckd",
-    text: "Easy way to rent a car at a low price",
-    buttonText: "Rental Car"
+    imageAlt: "Închirieri Vehicule",
+    text: "Vehicule specializate pentru orice nevoie",
+    buttonText: "Rental Car",
+    buttonLink: "/services/rent",
   },
-]
+];
 
 const insuranceCards = [
   {
     image: "/icon-search.svg",
-    imageAlt: "search",
+    imageAlt: "RCA",
     imgBackgroundColor: "bg-[#EE4343]",
-    title: "Lorem ipsun",
-    text: "Donec porttitor euismod dignissim. Nullam a lacinia ipsum, nec dignissim purus."
+    title: "Asigurare RCA",
+    text: "Protecție obligatorie pentru vehiculul tău. Asigură-te că ești în conformitate cu legislația în vigoare.",
   },
   {
     image: "/tow-truckd.svg",
-    imageAlt: "tow truckd",
+    imageAlt: "CASCO",
     imgBackgroundColor: "bg-[#EE4343]",
-    title: "Lorem ipsun",
-    text: "Donec porttitor euismod dignissim. Nullam a lacinia ipsum, nec dignissim purus."
+    title: "Asigurare CASCO",
+    text: "Siguranță completă pentru vehiculul tău în caz de furt sau daune. Alege protecția completă.",
   },
   {
     image: "/service.svg",
-    imageAlt: "service",
+    imageAlt: "Cartea Verde",
     imgBackgroundColor: "bg-[#4361EE]",
-    title: "Lorem ipsun",
-    text: "Donec porttitor euismod dignissim. Nullam a lacinia ipsum, nec dignissim purus."
+    title: "Asigurare Cartea Verde",
+    text: "Călătorește liniștit în afara țării cu asigurarea internațională Cartea Verde.",
   },
 ]
 
 const reviewsMap: Review[] = [
   {
-    textContent: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco",
-    author: "Barbara D. Smath",
-    avatar: "#",
-    rating: 4
-  },
-  {
-    textContent: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco",
-    author: "John D. Smith",
+    textContent: "Am avut o experiență excelentă cu Donor Auto! Serviciul de tractări auto a fost rapid și profesionist. Recomand cu încredere tuturor!",
+    author: "Ion Popescu",
     avatar: "#",
     rating: 5
   },
   {
-    textContent: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco",
-    author: "Jasmin D. Smuth",
+    textContent: "Echipa Donor Auto m-a ajutat să obțin asigurarea RCA fără complicații. Sunt foarte mulțumită de serviciile lor prietenoase și eficiente.",
+    author: "Maria Ciobanu",
+    avatar: "#",
+    rating: 5
+  },
+  {
+    textContent: "Am închiriat o mașină de la Donor Auto pentru o călătorie în weekend și totul a decurs perfect. Mașină în stare impecabilă și prețuri accesibile!",
+    author: "Vasile Rusu",
     avatar: "#",
     rating: 5
   }
@@ -102,8 +110,8 @@ export default function Page() {
       <div className="mt-5 bg-black">
         {/*--------Section 1----------*/}
         <SectionWrapper className={"flex flex-wrap gap-6 bg-black pt-14 justify-between pb-56"}>
-          {servicesArr.map(({image, imageAlt, text, buttonText, extended}, index) =>
-            <HomeCard key={index} image={image} imageAlt={imageAlt} text={text} buttonText={buttonText} extended={extended}/>
+          {servicesArr.map(({image, imageAlt, text, buttonText, extended, buttonLink}, index) =>
+            <HomeCard key={index} image={image} imageAlt={imageAlt} text={text} buttonText={buttonText} extended={extended} buttonLink={buttonLink}/>
           )}
           <div className="flex flex-col sm:flex-row w-full gap-6 justify-center">
             <div className="bg-white px-9 py-4 rounded-full flex gap-3 justify-center">
@@ -139,27 +147,28 @@ export default function Page() {
           <div className="flex flex-col gap-4 w-full md:max-w-[47%]">
             <PredHeader text={"CINE NOI SUNTEM?"} />
             <H2>
-              Lorem ipsm dolor sit amet, consectetur
+              Servicii Auto de Încredere pentru Tine.
             </H2>
             <p className="leading-loose">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
-              dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+              Avem o experiență vastă, începând din anul 2008, compania noastră își creează o
+              imagine pozitivă, satisfăcând toate dorințele clienților noștri: servicii de calitate, prețuri accesibile,
+              intervenție rapidă pe care o oferim zi și noapte.
             </p>
             <div className="bg-white p-7 pr-14 rounded-default items-center flex gap-6 mt-5 md:w-[80%]">
               <Image src="/icon-smart-home.svg" className="min-w-10 min-h-10" alt="smart home"/>
               <div className="text-white flex flex-col gap-2">
-                <h3 className="text-lg font-medium text-[#EE4343]">Lorem ipsum dolor</h3>
+                <h3 className="text-lg font-medium text-[#EE4343]">Tractări Auto Non-Stop</h3>
                 <p className="text-[#808080]">
-                  Nullam a lacinia ipsum, nec dignissim purus. Nulla
+                  DonorAuto oferă tractări auto rapide și eficiente, disponibile 24/7 în orice colț al țării, exact când ai nevoie.
                 </p>
               </div>
             </div>
             <div className="bg-white p-7 pr-14 rounded-default items-center flex gap-6 mt-5 md:w-[80%]">
               <Image src="/icon-user-octagon.svg" className="min-w-10 min-h-10" alt="smart home"/>
               <div className="text-white flex flex-col gap-2">
-                <h3 className="text-lg font-medium text-[#EE4343]">Lorem ipsum dolor</h3>
+                <h3 className="text-lg font-medium text-[#EE4343]">Asigurări Auto Personalizate</h3>
                 <p className="text-[#808080]">
-                  Nullam a lacinia ipsum, nec dignissim purus. Nulla
+                  Beneficiază de asigurări RCA și CASCO adaptate nevoilor tale. DonorAuto îți oferă soluții complete și suport dedicat.
                 </p>
               </div>
             </div>
@@ -182,7 +191,7 @@ export default function Page() {
             ASIGURARE
           </p>
           <H2>
-            Donec porttitor euismod dignissim
+            Aici puteți comanda orice tip de Asigurare
           </H2>
           <div className="flex flex-col md:flex-row gap-4 md:gap-8 lg:gap-12">
             {insuranceCards.map(({image, imageAlt, imgBackgroundColor, title, text}) =>
@@ -201,13 +210,15 @@ export default function Page() {
                 </div>
             )}
           </div>
-          <Button
-              radius="full"
-              size="lg"
-              className="bg-white text-primary text-base font-semibold border-secondary border-1"
-          >
-            Detalii
-          </Button>
+          <Link href={'/services/insurance'}>
+            <Button
+                radius="full"
+                size="lg"
+                className="bg-white text-primary text-base font-semibold border-secondary border-1"
+            >
+              Detalii
+            </Button>
+          </Link>
         </SectionWrapper>
         {/*----------Section 5-----------*/}
         <TestimonialsSection reviews={reviewsMap}/>

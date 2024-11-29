@@ -32,12 +32,12 @@ export default function TestimonialsSection({reviews}: Props) {
   return (
      <SectionWrapper extended className="pt-32 pb-16 flex flex-col md:flex-row gap-7 md:gap-20">
        <div className="flex flex-col gap-7 md:min-w-[40%]">
-         <PredHeader text={"TESTIMONIALS"} />
+         <PredHeader text={"TESTIMONIALE"} />
          <H2>
-           Look What Our Customers Say!
+           Ce Spun Clienții Noștri!
          </H2>
          <p>
-           Fusce venenatis tellus a felis scelerisque, non pulvinar est pellentesque.
+           Descoperă experiențele clienților noștri mulțumiți de serviciile Donor Auto. Siguranță, profesionalism și satisfacție garantată!
          </p>
          <div className="flex gap-12 self-center md:self-start">
            <Button

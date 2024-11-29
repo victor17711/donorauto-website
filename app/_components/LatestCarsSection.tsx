@@ -23,16 +23,16 @@ export default function LatestCarsSection({items}: Props) {
  return (
      <SectionWrapper extended className="flex flex-col gap-9 mb-32">
        <div className="flex gap-5 flex-col md:flex-row justify-between items-center">
-         <div className="flex flex-col gap-7">
-           <PredHeader text={"CHECKOUT OUR NEW"}/>
-           <H2>Latest Listed Properties</H2>
-           <p className="text-[#808080]">
-             Donec porttitor euismod dignissim. Nullam a lacinia ipsum, nec dignissim purus.
-           </p>
-         </div>
-         <div className="flex gap-5">
-           {carTypeArr.map((type) =>
-               <Button
+           <div className="flex flex-col gap-7">
+               <PredHeader text={"Descoperă Noile Noastre"}/>
+               <H2>Mașini Disponibile pentru închiriere</H2>
+               <p className="text-[#808080]">
+                   Închiriază mașina perfectă pentru nevoile tale! Oferim vehicule moderne, fiabile și la prețuri accesibile. Alege confortul și siguranța cu Donor Auto.
+               </p>
+           </div>
+           <div className="flex gap-5">
+               {carTypeArr.map((type) =>
+                   <Button
                    key={type}
                    radius="full"
                    size="lg"
@@ -49,7 +49,7 @@ export default function LatestCarsSection({items}: Props) {
            radius="full"
            size="lg"
            as={Link}
-           href="/rent"
+           href="/services/rent"
            className={`bg-white text-secondary text-base font-medium border-secondary border-1 self-center mt-12`}
        >
          Toate Maşinile
