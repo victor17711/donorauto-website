@@ -1,3 +1,8 @@
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.terms;
+
 export default function TermsAndConditions() {
   return (
       <div className="min-h-screen text-white p-3 md:p-12">

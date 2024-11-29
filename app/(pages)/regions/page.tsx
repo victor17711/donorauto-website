@@ -3,6 +3,11 @@ import H2 from "@/app/_components/H2";
 import CarServiceCards from "@/app/_components/CarServiceCards";
 import {serviceCardsArr} from "@/app/lib/constants";
 import RegionsSection from "@/app/_components/RegionsSection";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData.regions;
+
 
 export default function Page() {
 

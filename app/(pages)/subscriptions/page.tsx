@@ -4,6 +4,10 @@ import {Image} from "@nextui-org/image";
 import {Divider} from "@nextui-org/react";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
 import RegionsSection from "@/app/_components/RegionsSection";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.subscription;
 
 const subscriptionDetails = {
   price: 2999,

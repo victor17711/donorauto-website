@@ -10,6 +10,11 @@ import {FaXTwitter} from "react-icons/fa6";
 import {Link} from "@nextui-org/link";
 import ContactsForm from "@/app/_components/ContactsForm";
 import {Image} from "@nextui-org/image";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.contacts;
+
 
 const contactIcons = [
   FaFacebookF,

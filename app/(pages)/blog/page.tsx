@@ -4,6 +4,10 @@ import {BlogCardProps} from "@/app/types";
 import {nanoid} from "nanoid";
 import BlogCardsList from "@/app/(pages)/blog/_components/BlogCardsList";
 import {blogsArr} from "@/app/lib/constants";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.blog;
 
 // Multiplying the blogs array thrice
 const blogsArrFill: BlogCardProps[] = Array(3)

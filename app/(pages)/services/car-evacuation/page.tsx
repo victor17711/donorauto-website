@@ -9,6 +9,11 @@ import H2 from "@/app/_components/H2";
 import {FaCheckCircle} from "react-icons/fa";
 import FaqAccordion from "@/app/(pages)/services/car-evacuation/_components/FaqAccordion";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.evacuation;
+
 
 const tarrifeCards = [
   {

@@ -2,6 +2,11 @@ import SectionWrapper from "@/app/_components/SectionWrapper";
 import H2 from "@/app/_components/H2";
 import CarServiceCards from "@/app/_components/CarServiceCards";
 import {serviceCardsArr} from "@/app/lib/constants";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.services;
+
 
 export default async function Page() {
 

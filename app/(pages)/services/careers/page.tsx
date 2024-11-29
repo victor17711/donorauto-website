@@ -3,6 +3,10 @@ import H2 from "@/app/_components/H2";
 import {Button} from "@nextui-org/react";
 import ApplicationsList from "@/app/(pages)/services/careers/_components/ApplicationsList";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.careers;
 
 const applicationsList = [
   {

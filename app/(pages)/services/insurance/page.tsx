@@ -4,6 +4,35 @@ import CarServiceCards from "@/app/_components/CarServiceCards";
 import {Image} from "@nextui-org/image";
 import TestimonialsSection from "@/app/_components/TestimonialsSection";
 import {Review} from "@/app/types";
+import {Metadata} from "next";
+
+export const metadata: Metadata = {
+  title: "Servicii de Asigurare Auto | Donor Auto",
+  description: "Alege serviciile de asigurare auto oferite de Donor Auto. Oferim asigurări RCA și CASCO, consultanță și soluții personalizate. Contactează-ne pentru mai multe detalii.",
+  keywords: "asigurări auto, RCA, CASCO, servicii asigurare, Donor Auto asigurare, consultanță asigurări, Moldova, Chișinău, prețuri asigurare auto",
+  openGraph: {
+    title: "Servicii de Asigurare Auto | Donor Auto",
+    description: "Donor Auto oferă asigurări RCA și CASCO pentru vehiculul tău. Beneficiază de suport rapid și soluții personalizate pentru nevoile tale.",
+    url: "https://donorauto.md/services/insurance",
+    siteName: "Donor Auto",
+    images: [
+      {
+        url: "https://donorauto.md/project-logo.svg",
+        width: 1200,
+        height: 630,
+        alt: "Servicii de Asigurare Auto Donor Auto - RCA și CASCO",
+      },
+    ],
+    locale: "ro_MD",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Servicii de Asigurare Auto | Donor Auto",
+    description: "Oferim asigurări RCA și CASCO pentru vehiculul tău. Contactează Donor Auto pentru soluții personalizate și suport rapid.",
+    images: ["https://donorauto.md/project-logo.svg"],
+  },
+};
 
 const insurancesArr = [
   {

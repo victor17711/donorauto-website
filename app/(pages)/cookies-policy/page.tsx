@@ -1,3 +1,7 @@
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.cookie;
 
 export default function CookiesPolicy() {
   return (

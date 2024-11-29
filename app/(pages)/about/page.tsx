@@ -6,6 +6,36 @@ import {FaCheckCircle} from "react-icons/fa";
 import {Button} from "@nextui-org/react";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
+import {Metadata} from "next";
+
+export const metadata: Metadata = {
+  title: "Despre Noi - Donor Auto | Servicii Profesionale pentru Tine și Mașina Ta",
+  description: "Află despre Donor Auto, lider în servicii auto din Moldova. Oferim tractări auto non-stop, asigurări, spălătorii și servicii complete pentru mașina ta. Din 2008 suntem alături de clienți.",
+  keywords: "despre noi, Donor Auto, tractări auto, asigurări auto, chirie auto, spălătorie auto, service auto, Moldova, Chișinău, servicii profesionale auto, istorie Donor Auto",
+  openGraph: {
+    title: "Despre Noi - Donor Auto | Lider în Servicii Auto",
+    description: "Descoperă Donor Auto, o companie cu tradiție în servicii auto, oferind soluții complete pentru mașina ta: tractări auto, asigurări, spălătorii și multe altele.",
+    url: "https://donorauto.md/about",
+    siteName: "Donor Auto",
+    images: [
+      {
+        url: "https://donorauto.md/project-logo.svg",
+        width: 1200,
+        height: 630,
+        alt: "Echipa Donor Auto oferă servicii auto complete în Moldova.",
+      },
+    ],
+    locale: "ro_MD",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Despre Noi - Donor Auto",
+    description: "Servicii auto de calitate din 2008: tractări auto non-stop, asigurări auto și multe altele. Descoperă istoria noastră.",
+    images: ["https://donorauto.md/project-logo.svg"],
+  },
+};
+
 
 export default function Page() {
 

@@ -4,6 +4,10 @@ import ShopFilters from "@/app/(pages)/shop/_components/ShopFilters";
 import ShopCardsList from "@/app/(pages)/shop/_components/ShopCardsList";
 import {shopCardsArr} from "@/app/lib/constants";
 import {nanoid} from "nanoid";
+import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
+
+export const metadata: Metadata = seoMetaData?.shop;
 
 const shopCardsFill = Array(4)
     .fill(shopCardsArr)
