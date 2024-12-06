@@ -1,0 +1,32 @@
+export type CarItemResponse = {
+    active: boolean;
+    brand: string;
+    created_at: string;
+    description: string;
+    doors: number | null;
+    features?: string[];
+    id: number;
+    luggage: string | null;
+    meta_description: string | null;
+    meta_keywords: string | null;
+    meta_title: string | null;
+    model: string;
+    popular: boolean;
+    price_1_2_days: number | null;
+    price_21_45_days: number | null;
+    price_3_7_days: number | null;
+    price_46_plus_days: number | null;
+    price_8_20_days: number | null;
+    price_default: number | null;
+    seats: number | null;
+    transmission: string | null;
+    updated_at: string;
+    year: number;
+    preview_image: string;
+    tag: string;
+    images?: string[];
+    body: string;
+    fuel_type: string;
+    price_per_day: number;
+    total_days: number;
+}

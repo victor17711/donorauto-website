@@ -47,15 +47,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark h-full">
       <body
-          className={`${poppins.className} antialiased`}
+          className={`${poppins.className} antialiased h-full`}
       >
       <Providers>
         <TopContactBox/>
         <RootNavbar/>
-        <main>
-          {children}
+        <main className="flex-grow">
+            {children}
         </main>
         <Footer/>
       </Providers>

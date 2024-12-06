@@ -19,7 +19,7 @@ export interface CarDetailsProps {
   images: string[]
 }
 
-export type CarTag = "popular" | "newCars" | "discount";
+export type CarTag = "popular" | "new" | "discount" | 'all';
 
 export type CarCardProps = {
   id: string,
@@ -36,23 +36,24 @@ export type CarCardProps = {
 
 export const CarTagFullName: Record<CarTag, string> = {
   "popular": "Popular",
-  "newCars": "New cars",
-  "discount": "Reducere"
+  "new": "Mașină nouă",
+  "discount": "Reducere",
+  'all': 'Toate',
 }
 
 export interface BlogCardProps {
-  id: string,
+  id: number,
   title: string,
   image: string,
   createdAt: Date
 }
 
 export interface BlogDetailsProps {
-  id: string,
+  id: number,
   title: string,
   image: string,
-  content: string,
-  tags: string[],
+  description: string,
+  tags: { id: number; name: string }[],
   createdAt: Date
 }
 

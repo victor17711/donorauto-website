@@ -7,35 +7,9 @@ import {Button} from "@nextui-org/react";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
 import {Metadata} from "next";
+import {seoMetaData} from "@/app/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Despre Noi - Donor Auto | Servicii Profesionale pentru Tine și Mașina Ta",
-  description: "Află despre Donor Auto, lider în servicii auto din Moldova. Oferim tractări auto non-stop, asigurări, spălătorii și servicii complete pentru mașina ta. Din 2008 suntem alături de clienți.",
-  keywords: "despre noi, Donor Auto, tractări auto, asigurări auto, chirie auto, spălătorie auto, service auto, Moldova, Chișinău, servicii profesionale auto, istorie Donor Auto",
-  openGraph: {
-    title: "Despre Noi - Donor Auto | Lider în Servicii Auto",
-    description: "Descoperă Donor Auto, o companie cu tradiție în servicii auto, oferind soluții complete pentru mașina ta: tractări auto, asigurări, spălătorii și multe altele.",
-    url: "https://donorauto.md/about",
-    siteName: "Donor Auto",
-    images: [
-      {
-        url: "https://donorauto.md/project-logo.svg",
-        width: 1200,
-        height: 630,
-        alt: "Echipa Donor Auto oferă servicii auto complete în Moldova.",
-      },
-    ],
-    locale: "ro_MD",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Despre Noi - Donor Auto",
-    description: "Servicii auto de calitate din 2008: tractări auto non-stop, asigurări auto și multe altele. Descoperă istoria noastră.",
-    images: ["https://donorauto.md/project-logo.svg"],
-  },
-};
-
+export const metadata: Metadata = seoMetaData?.about;
 
 export default function Page() {
 
@@ -55,25 +29,25 @@ export default function Page() {
             <div className="md:w-[48%] lg:pr-24 pt-20">
               <PredHeader text={"DESPRE NOI"} />
               <H2 className="mt-6">
-                Your trusted partner
+                Servicii de cea mai înaltă calitate pentru tine și mașina ta.
               </H2>
               <p className={`${plusJakartaSansFont.className} font-medium mt-5 leading-relaxed`}>
-                Lorem pretium fermentum quam, sit amet cursus ante sollicitudin velen morbi consesua the miss sustion
-                consation porttitor orci sit amet iaculis nisan. Lorem pretium fermentum quam sit amet cursus ante
-                sollicitudin velen fermen morbinetion consesua the risus consequation the porttiton.
+                Avem o experiență vastă, începând din anul 2008, compania noastră își creează o
+                imagine pozitivă, satisfăcând toate dorințele clienților noștri: servicii de calitate, prețuri accesibile,
+                intervenție rapidă pe care o oferim zi și noapte.
               </p>
               <ul className="mt-10 leading-[40px] font-medium ml-2">
                 <li className="flex gap-3 items-center">
                   <FaCheckCircle size={20} className="text-primary"/>
-                  24/7 Roadside Assistance
+                  Oferim o gamă largă de opțiuni de închiriere auto pentru a satisface nevoile dvs. de transport – Închiriere auto cu Donor Auto
                 </li>
                 <li className="flex gap-3 items-center">
                   <FaCheckCircle size={20} className="text-primary"/>
-                  Free Cancellation & Return
+                  Închirierea unei mașini cu Donor Auto este convenabilă și ușoară – Oferim opțiuni de închiriere pe termen scurt, zilnic, săptămânal sau lunar
                 </li>
                 <li className="flex gap-3 items-center">
                   <FaCheckCircle size={20} className="text-primary"/>
-                  Rent Now Pay When You Arrive
+                  Asigurăm siguranța și economia combustibilului pentru toate mașinile noastre de închiriat – Asigurare, garanție
                 </li>
               </ul>
             </div>
@@ -83,26 +57,26 @@ export default function Page() {
           <div className="flex flex-col items-center">
             <PredHeader text="VIZIUNEA NOASTRĂ"/>
             <H2 className="mt-4 text-center">
-              Your trusted partner
+              DonorAuto îți oferă
             </H2>
             <div className="flex gap-3 sm:gap-7 rounded-full bg-[#252525] p-[10px] mt-8">
               <Button
                   radius="full"
-                  className="bg-primary font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-[110px] sm:w-[172px]"
+                  className="bg-primary font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
                 >
-                Lorem
+                Tractare Auto
               </Button>
               <Button
                   radius="full"
-                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-[110px] sm:w-[172px]"
+                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
               >
-                Lorem
+                Asigurari auto
               </Button>
               <Button
                   radius="full"
-                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-[110px] sm:w-[172px]"
+                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
               >
-                Lorem
+                Chirie Auto
               </Button>
             </div>
           </div>

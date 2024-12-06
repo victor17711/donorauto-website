@@ -16,7 +16,7 @@ export default function Page() {
         <RegionsSection />
         <SectionWrapper extended className="pt-[135px] pb-[115px] pb- flex flex-col items-center">
           <H2>
-            LOREM IPSUN DONEC
+            DESCOPERĂ SERVICIILE NOASTRE
           </H2>
           <CarServiceCards items={serviceCardsArr} className="mt-[50px]" />
         </SectionWrapper>

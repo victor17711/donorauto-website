@@ -6,7 +6,7 @@ export const metadata: Metadata = seoMetaData?.rent;
 
 export default async function Page() {
 
- return (
-  <RentPage />
- );
+    return (
+        <RentPage/>
+    );
 };
