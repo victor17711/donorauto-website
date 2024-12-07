@@ -58,7 +58,7 @@ export interface BlogDetailsProps {
 }
 
 export interface ShopCardProps {
-  id: string,
+  id: number,
   image: string,
   category: string,
   title: string,

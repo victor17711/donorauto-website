@@ -8,6 +8,7 @@ import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
 import {Metadata} from "next";
 import {seoMetaData} from "@/app/lib/seo/metadata";
+import Tabs from "@/app/(pages)/about/_components/tabs";
 
 export const metadata: Metadata = seoMetaData?.about;
 
@@ -53,62 +54,7 @@ export default function Page() {
             </div>
           </div>
         </SectionWrapper>
-        <SectionWrapper className="flex flex-col gap-16 mb-28">
-          <div className="flex flex-col items-center">
-            <PredHeader text="VIZIUNEA NOASTRĂ"/>
-            <H2 className="mt-4 text-center">
-              DonorAuto îți oferă
-            </H2>
-            <div className="flex gap-3 sm:gap-7 rounded-full bg-[#252525] p-[10px] mt-8">
-              <Button
-                  radius="full"
-                  className="bg-primary font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
-                >
-                Tractare Auto
-              </Button>
-              <Button
-                  radius="full"
-                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
-              >
-                Asigurari auto
-              </Button>
-              <Button
-                  radius="full"
-                  className="bg-black font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5"
-              >
-                Chirie Auto
-              </Button>
-            </div>
-          </div>
-          <div className="flex flex-col md:flex-row gap-12 lg:gap-20">
-            <div className="flex-col md:w-[48%]">
-              <PredHeader text="LOREM IPSUM"/>
-              <H2 className="mt-4">
-                Lorem ipsun pretium
-              </H2>
-              <p className={`${plusJakartaSansFont.className} font-medium mt-4`}>
-                Lorem pretium fermentum quam, sit amet cursus ante sollicitudin velen morbi consesua the miss sustion
-                consation porttitor orci sit amet iaculis nisan. Lorem pretium fermentum quam sit amet cursus ante
-                sollicitudin velen fermen morbinetion consesua the risus consequation the porttiton.
-              </p>
-              <ul className="mt-16 leading-[40px] font-medium ml-2">
-                <li className="flex gap-3 items-center">
-                  <FaCheckCircle size={20} className="text-primary"/>
-                  24/7 Roadside Assistance
-                </li>
-                <li className="flex gap-3 items-center">
-                  <FaCheckCircle size={20} className="text-primary"/>
-                  Free Cancellation & Return
-                </li>
-                <li className="flex gap-3 items-center">
-                  <FaCheckCircle size={20} className="text-primary"/>
-                  Rent Now Pay When You Arrive
-                </li>
-              </ul>
-            </div>
-            <Image className="rounded-default" src="/car-service-background.jpeg" alt="car service" />
-          </div>
-        </SectionWrapper>
+        <Tabs/>
       </>
   );
 };
