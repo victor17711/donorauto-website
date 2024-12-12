@@ -14,7 +14,7 @@ interface Props extends DivProps {
 }
 
 export default function ShopAddToCart({className, product, id, ...props}: Props) {
-    const {basket, addToBasket, clearBasket} = useBasket();
+    const {basket, addToBasket} = useBasket();
     const [number, setNumber] = useState(basket?.[id]?.count ?? 0);
 
     const onDecrease = () => {

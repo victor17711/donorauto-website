@@ -6,10 +6,7 @@ import {Image} from "@nextui-org/image";
 import PredHeader from "@/app/_components/PredHeader";
 import {FaCheckCircle} from "react-icons/fa";
 import {Button} from "@nextui-org/react";
-import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
-import {Metadata} from "next";
-import {seoMetaData} from "@/app/lib/seo/metadata";
 import {useState} from "react";
 
 export default function Tabs() {

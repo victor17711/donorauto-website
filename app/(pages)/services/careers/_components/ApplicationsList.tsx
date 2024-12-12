@@ -1,6 +1,6 @@
 "use client"
 
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {
     Accordion,
     AccordionItem,
@@ -15,14 +15,13 @@ import ApplyButton from "@/app/(pages)/services/careers/_components/ApplyButton"
 import {ModalContent} from "@nextui-org/modal";
 import {JobsItemResponse} from "@/app/types/careers";
 import {post} from "@/app/lib/utils/request";
-import {id} from "postcss-selector-parser";
 
 interface Props extends Omit<AccordionProps, 'children'> {
     applications: JobsItemResponse[]
 }
 
 export default function ApplicationsList({applications, className, ...props}: Props) {
-    const [selected, setSelected] = useState<number>();
+    const [, setSelected] = useState<number>();
     const {isOpen, onOpen, onOpenChange, onClose} = useDisclosure();
 
     const [job, setJob] = useState<number>(0);
