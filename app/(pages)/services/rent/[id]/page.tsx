@@ -4,8 +4,10 @@ import {CarItemResponse} from "@/app/types/cars";
 import {Metadata} from "next";
 import {domain, locale, seoMetaData, siteName, sizes, type} from "@/app/lib/seo/metadata";
 import CarPage from "@/app/(pages)/services/rent/[id]/_components/CarPage";
+import RootNavbar from "@/app/_components/Navbar";
+import Footer from "@/app/_components/Footer";
 
-export async function generateMetadata(context: { params: Promise<{ id: string }>}): Promise<Metadata> {
+export async function generateMetadata(context: { params: Promise<{ id: string }> }): Promise<Metadata> {
     let carDetails: CarItemResponse | undefined;
     const id = (await context.params).id;
     const response = await get(`/cars/${id}`);
@@ -50,13 +52,17 @@ export async function generateMetadata(context: { params: Promise<{ id: string }
     };
 }
 
-export default async function Page(context: { params: Promise<{ id: string }>}) {
+export default async function Page(context: { params: Promise<{ id: string }> }) {
     const id = (await context.params).id;
     return (
         <>
-            <SectionWrapper className="mt-10 mb-24">
-                <CarPage id={id}/>
-            </SectionWrapper>
+            <RootNavbar/>
+            <main>
+                <SectionWrapper className="mt-10 mb-24">
+                    <CarPage id={id}/>
+                </SectionWrapper>
+            </main>
+            <Footer/>
         </>
     );
 };

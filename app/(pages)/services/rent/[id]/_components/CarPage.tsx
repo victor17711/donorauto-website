@@ -31,6 +31,7 @@ export default function CarPage(props: { id: string }) {
     const [insurance, setInsurance] = useSessionStorage<string | null>('insurance', null);
 
     const propsCalculator = {
+        id,
         location: {
             start: [startLocation, setStartLocation] as [number | null, React.Dispatch<React.SetStateAction<number | null>>],
             end: [endLocation, setEndLocation] as [number | null, React.Dispatch<React.SetStateAction<number | null>>],

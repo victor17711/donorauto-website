@@ -7,12 +7,13 @@ import {I18nProvider} from "@react-aria/i18n";
 import {RxArrowTopRight} from "react-icons/rx";
 import {FiPhoneCall} from "react-icons/fi";
 import Link from "next/link";
-import {get} from "@/app/lib/utils/request";
+import {get, post} from "@/app/lib/utils/request";
 import {InsuranceFilter, LocationFilter} from "@/app/types/filters";
 
 type FormType = JSX.IntrinsicElements["form"];
 
 interface Props extends FormType {
+    id: string,
     pricePerDay: number,
     countDays: number,
     totalPrice: number,
@@ -31,17 +32,60 @@ interface Props extends FormType {
     insurance: [number | null, React.Dispatch<React.SetStateAction<number | null>>]
 }
 
-export default function PriceCalculatorForm({pricePerDay, countDays, totalPrice, className, location, date, time, insurance, ...props}: Props) {
+export default function PriceCalculatorForm({
+                                                id,
+                                                pricePerDay,
+                                                countDays,
+                                                totalPrice,
+                                                className,
+                                                location,
+                                                date,
+                                                time,
+                                                insurance,
+                                                ...props
+                                            }: Props) {
     const [locations, setLocations] = useState<LocationFilter[]>([]);
     const [insurances, setInsurances] = useState<InsuranceFilter[]>([]);
 
     const [startLocation, setStartLocation] = location.start;
-    // const [endLocation, setEndLocation] = location.end;
     const [startDate, setStartDate] = date.start;
     const [endDate, setEndDate] = date.end;
     const [startTime, setStartTime] = time.start;
-    // const [endTime, setEndTime] = time.end;
     const [selectedInsurance, setSelectedInsurance] = insurance;
+
+    const [name, setName] = useState<string>('');
+    const [phone, setPhone] = useState<string>('');
+    const [years, setYears] = useState<string>('');
+
+    const onSubmit = () => {
+        if(!name || !phone || !years) {
+            alert('Toate câmpurile sunt obligatorii');
+            return;
+        }
+        const formData = new FormData();
+        formData.append('full_name', name);
+        formData.append('phone', phone);
+        formData.append('years', years);
+        formData.append('count_days', countDays.toString());
+        formData.append('total_price', totalPrice.toString());
+        formData.append('start_location', startLocation ? startLocation.toString() : '');
+        formData.append('start_date', startDate ? startDate.toString() : '');
+        formData.append('end_date', endDate ? endDate.toString() : '');
+        formData.append('start_time', startTime ? startTime.toString() : '');
+        formData.append('selected_insurance', selectedInsurance ? selectedInsurance.toString() : '');
+        formData.append('car', id);
+
+        post('/order/rent', formData)
+            .then((response) => {
+                if (response.success) {
+                    setName('');
+                    setPhone('');
+                    setYears('');
+                } else {
+                    alert('Eroare la trimiterea formei');
+                }
+            })
+    }
 
     useEffect(() => {
         get(`/filters/calculate`)
@@ -140,15 +184,19 @@ export default function PriceCalculatorForm({pricePerDay, countDays, totalPrice,
                 <Input
                     variant="bordered"
                     label="Nume Prenume"
+                    value={name}
                     radius="full"
                     className="w-[50%]"
+                    onChange={(value) => setName(value.target.value?.toString())}
                 />
                 <Input
                     variant="bordered"
                     label="Telefon"
-                    type="number"
+                    type="phone"
                     radius="full"
+                    value={phone}
                     className="w-[50%]"
+                    onChange={(value) => setPhone(value.target.value?.toString())}
                 />
             </div>
             <Input
@@ -157,17 +205,18 @@ export default function PriceCalculatorForm({pricePerDay, countDays, totalPrice,
                 type="number"
                 radius="full"
                 className="w-[70%]"
+                value={years}
+                onChange={(value) => setYears(value.target.value?.toString())}
             />
             <div className="flex items-center gap-3">
-                <Link href="tel:+373 206-214-2298">
-                    <Button
-                        radius="full"
-                        className="bg-primary lg:px-10 text-[24px]"
-                        endContent={<RxArrowTopRight/>}
-                    >
-                        Rezervă
-                    </Button>
-                </Link>
+                <Button
+                    onClick={onSubmit}
+                    radius="full"
+                    className="bg-primary lg:px-10 text-[24px]"
+                    endContent={<RxArrowTopRight/>}
+                >
+                    Rezervă
+                </Button>
                 <span>sau</span>
                 <Link href="tel:+373 206-214-2298">
                     <Button

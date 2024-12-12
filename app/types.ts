@@ -67,7 +67,7 @@ export interface ShopCardProps {
 }
 
 export interface ShopDetailsProps {
-  id: string,
+  id: number,
   images: string[],
   category: string,
   title: string,

@@ -8,13 +8,15 @@ import {Button, Divider} from "@nextui-org/react";
 import {Link} from "@nextui-org/link";
 import {FaFacebookF} from "react-icons/fa";
 import BlogCardsList from "@/app/(pages)/blog/_components/BlogCardsList";
-import {blogsArr} from "@/app/lib/constants";
 import {plusJakartaSansFont} from "@/app/lib/fonts";
 import {Metadata} from "next";
 import {get} from "@/app/lib/utils/request";
 import {domain, locale, seoMetaData, siteName, sizes, type} from "@/app/lib/seo/metadata";
 import {PostItemResponse} from "@/app/types/blog";
 import {redirect} from "next/navigation";
+import RootNavbar from "@/app/_components/Navbar";
+import React from "react";
+import Footer from "@/app/_components/Footer";
 
 export async function generateMetadata(context: { params: Promise<{ id: string }> }): Promise<Metadata> {
     let post: PostItemResponse | undefined;
@@ -97,6 +99,8 @@ export default async function Page(context: { params: Promise<{ id: string }> })
 
     return (
         <>
+            <RootNavbar/>
+            <main>
             <SectionWrapper className="mt-10">
                 <HeaderWithBackground
                     background="bg-[url(/insurance-background.png)]"
@@ -167,6 +171,8 @@ export default async function Page(context: { params: Promise<{ id: string }> })
                     </SectionWrapper>
                 )
             }
+            </main>
+            <Footer/>
         </>
     );
 };

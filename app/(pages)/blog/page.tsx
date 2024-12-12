@@ -6,6 +6,8 @@ import {Metadata} from "next";
 import {seoMetaData} from "@/app/lib/seo/metadata";
 import {get} from "@/app/lib/utils/request";
 import {PostItemResponse} from "@/app/types/blog";
+import RootNavbar from "@/app/_components/Navbar";
+import Footer from "@/app/_components/Footer";
 
 export const metadata: Metadata = seoMetaData?.blog;
 
@@ -13,7 +15,7 @@ export default async function Page(context: { searchParams: Promise<{ tag: strin
     const tag = (await context.searchParams).tag;
     const response = await get(`/blog/?tag=${tag ?? ''}`);
     const posts: BlogCardProps[] = [];
-    if(response.success) {
+    if (response.success) {
         response.data.forEach((item: PostItemResponse) => {
             posts.push({
                 id: item.id,
@@ -25,11 +27,17 @@ export default async function Page(context: { searchParams: Promise<{ tag: strin
     }
 
     return (
-        <SectionWrapper className="mt-10 mb-36">
-            <HeaderWithBackground background="bg-[url(/insurance-background.png)]">
-                Blog
-            </HeaderWithBackground>
-            <BlogCardsList items={posts} className="mt-16 md:mt-28 "/>
-        </SectionWrapper>
+        <>
+            <RootNavbar/>
+            <main>
+                <SectionWrapper className="mt-10 mb-36">
+                    <HeaderWithBackground background="bg-[url(/insurance-background.png)]">
+                        Blog
+                    </HeaderWithBackground>
+                    <BlogCardsList items={posts} className="mt-16 md:mt-28 "/>
+                </SectionWrapper>
+            </main>
+            <Footer/>
+        </>
     );
 };

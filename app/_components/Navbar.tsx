@@ -14,6 +14,7 @@ import {Image} from "@nextui-org/image";
 import {Link} from "@nextui-org/link";
 import {usePathname} from "next/navigation";
 import {useEffect, useState} from "react";
+import ShoppingBasket from "@/app/_components/ShoppingBasket";
 
 const linksMap = {
     "/": "Acasă",
@@ -96,6 +97,11 @@ export default function RootNavbar() {
                 )}
             </NavbarContent>
             <NavbarContent justify="end">
+                {activePage === '/shop' && (
+                    <NavbarItem>
+                        <ShoppingBasket/>
+                    </NavbarItem>
+                )}
                 <NavbarItem>
                     <Button radius="full" className="bg-primary" as={Link} href="#">
                         Sună acum

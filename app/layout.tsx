@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
 import "./globals.css";
 import Providers from "@/app/_components/providers";
-import RootNavbar from "@/app/_components/Navbar";
 import TopContactBox from "@/app/_components/TopContactBox";
 import {Poppins} from "next/font/google";
-import Footer from "@/app/_components/Footer";
 
 const poppins = Poppins({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-poppins',
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900']
+    subsets: ['latin'],
+    display: 'swap',
+    variable: '--font-poppins',
+    weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900']
 });
 
 export const metadata: Metadata = {
@@ -42,24 +40,20 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
+                                       children,
+                                   }: Readonly<{
+    children: React.ReactNode;
 }>) {
-  return (
-    <html lang="en" className="dark h-full">
-      <body
-          className={`${poppins.className} antialiased h-full`}
-      >
-      <Providers>
-        <TopContactBox/>
-        <RootNavbar/>
-        <main className="flex-grow">
+    return (
+        <html lang="en" className="dark h-full">
+        <body
+            className={`${poppins.className} antialiased h-full`}
+        >
+        <Providers>
+            <TopContactBox/>
             {children}
-        </main>
-        <Footer/>
-      </Providers>
-      </body>
-    </html>
-  );
+        </Providers>
+        </body>
+        </html>
+    );
 }

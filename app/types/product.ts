@@ -1,6 +1,6 @@
 export type ProductItemResponse = {
     id: number;
-    name: string;
+    title: string;
     price: number;
     price_discount: number;
     description: string;
@@ -9,4 +9,7 @@ export type ProductItemResponse = {
         id: number;
         name: string;
     };
+    meta_title: string;
+    meta_description: string;
+    meta_keywords: string;
 }

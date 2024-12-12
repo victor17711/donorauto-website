@@ -8,6 +8,9 @@ import {Metadata} from "next";
 import {seoMetaData} from "@/app/lib/seo/metadata";
 import {get} from "@/app/lib/utils/request";
 import {SubscriptionItemResponse} from "@/app/types/subscription";
+import RootNavbar from "@/app/_components/Navbar";
+import React from "react";
+import Footer from "@/app/_components/Footer";
 
 export const metadata: Metadata = seoMetaData?.subscription;
 
@@ -44,6 +47,8 @@ export default async function Page() {
 
     return (
         <>
+            <RootNavbar/>
+            <main>
             <SectionWrapper>
                 <HeaderWithBackground
                     background="bg-[url(/insurance-background.png)]"
@@ -97,6 +102,8 @@ export default async function Page() {
                 )}
             </SectionWrapper>
             <RegionsSection className="mb-28"/>
+            </main>
+            <Footer/>
         </>
     );
 };
