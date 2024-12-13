@@ -7,7 +7,6 @@ import RootNavbar from "@/app/_components/Navbar";
 import SectionWrapper from "@/app/_components/SectionWrapper";
 import HeaderWithBackground from "@/app/_components/HeaderWithBackground";
 import ProductsContainer from "@/app/(pages)/shop/_components/ProductsContainer";
-import ShoppingBasket from "@/app/_components/ShoppingBasket";
 
 export const metadata: Metadata = seoMetaData?.shop;
 

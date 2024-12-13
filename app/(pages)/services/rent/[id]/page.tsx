@@ -1,4 +1,3 @@
-import SectionWrapper from "@/app/_components/SectionWrapper";
 import {get} from "@/app/lib/utils/request";
 import {CarItemResponse} from "@/app/types/cars";
 import {Metadata} from "next";
