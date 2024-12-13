@@ -57,10 +57,8 @@ export default async function Page(context: { params: Promise<{ id: string }> })
     return (
         <>
             <RootNavbar/>
-            <main>
-                <SectionWrapper className="mt-10 mb-24">
-                    <CarPage id={id}/>
-                </SectionWrapper>
+            <main className="min-h-[50vh]">
+                <CarPage id={id}/>
             </main>
             <Footer/>
         </>

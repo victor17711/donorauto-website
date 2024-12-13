@@ -37,13 +37,13 @@ export default async function RegionsSection({className, ...props}: SectionProps
                     ai tu nevoie de el.
                 </p>
                 <div
-                    className="flex gap-6 md:gap-12 lg:gap-20 text-base md:text-xl lg:text-[26px] leading-[30px] md:leading-[45px] mt-7">
+                    className="flex gap-4 sm:gap-12 lg:gap-20 text-sm sm:text-base md:text-xl lg:text-[26px] leading-[30px] md:leading-[45px] mt-7">
                     {regions.map((column, index) =>
                         <ul key={index}>
                             {column.map((city: Location) =>
                                 <li key={city.id}>
                                     <Link href={`/services/car-evacuation/${city.slug}`} className="flex gap-2 items-center">
-                                        <div className="bg-[#FF0000] rounded-full h-[9px] w-[9px]"></div>
+                                        <div className="bg-[#FF0000] rounded-full h-2 w-2 sm:h-[9px] sm:w-[9px]"></div>
                                         {city.title}
                                     </Link>
                                 </li>

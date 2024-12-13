@@ -19,7 +19,7 @@ export default function Page() {
             <RootNavbar/>
             <main>
                 <RegionsSection/>
-                <SectionWrapper extended className="pt-[135px] pb-[115px] pb- flex flex-col items-center">
+                <SectionWrapper extended className="pt-[135px] pb-[115px] pb- flex flex-col items-center overflow-hidden">
                     <H2>
                         DESCOPERĂ SERVICIILE NOASTRE
                     </H2>

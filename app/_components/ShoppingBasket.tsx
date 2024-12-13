@@ -5,15 +5,15 @@ import {get, post} from "@/app/lib/utils/request";
 import {ProductItemResponse} from "@/app/types/product";
 import {useBasket} from "@/app/(pages)/shop/_components/BasketContext";
 import {
-    Button,
-    Divider,
-    Input,
-    Modal,
-    ModalBody,
-    ModalFooter,
-    ModalHeader,
-    Textarea,
-    useDisclosure
+  Button,
+  Divider,
+  Input,
+  Modal,
+  ModalBody,
+  ModalFooter,
+  ModalHeader, Popover, PopoverContent, PopoverTrigger,
+  Textarea,
+  useDisclosure
 } from "@nextui-org/react";
 import {ModalContent} from "@nextui-org/modal";
 
@@ -84,121 +84,129 @@ export default function ShoppingBasket() {
     }
 
     return (
-        <div className="relative">
-            <div className="bg-primary rounded-full p-1 pr-1.5 max-w-8 cursor-pointer"
-                 onClick={() => setOpen(!open)}
+      <div>
+        <Popover
+          isOpen={open}
+          onOpenChange={setOpen}
+          placement="bottom-start"
+        >
+          <PopoverTrigger>
+            <Button
+              className="bg-primary w-full lg:w-auto lg:min-w-12 lg:px-0"
+              radius="full"
             >
-                <Image
-                    src='/shopping.webp'
-                    className="w-full"
-                />
-            </div>
+              <Image
+                src='/shopping.webp'
+                alt="shopping cart"
+                className="w-5"
+                radius='none'
+              />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent
+            className="bg-primary py-3 px-4 rounded-3xl"
+          >
             {
-                open &&
-                (
-                    <div className="absolute top-full translate-y-3 -translate-x-1/2 bg-primary py-3 px-4 rounded-3xl">
-                        {
-                            products.length > 0 ?
-                                products.map((product: ProductItemResponse) => (
-                                    <>
-                                        <div key={product.id} className="flex justify-between pt-2">
-                                            <div className="text-base mr-1.5">
-                                                {product.title}
-                                            </div>
-                                            <div className="text-base mx-1.5">
-                                                {basket?.[product.id]?.count} x
-                                            </div>
-                                            <div className="text-base ml-1.5">
-                                                {parseInt(product.price.toString())} Lei
-                                            </div>
-                                        </div>
-                                        <Divider className="w-[97%] mx-auto bg-white/30 mb-2 mt-1"/>
-                                    </>
-                                ))
-                                :
-                                <div>
-                                    Coș gol
-                                </div>
-                        }
-                        {products.length > 0 && (
-                            <>
-                                <div className="mt-4 flex justify-between">
-                                    <div className="">Prețul Total: </div>
-                                    <div className="font-bold">{totalPrice} Lei</div>
-                                </div>
-                                <Button
-                                    onPress={onOpen}
-                                    size="sm"
-                                    className="bg-black text-white font-medium text-base rounded-default w-full py-4 mt-4"
-                                >
-                                    Comandă!
-                                </Button>
-                            </>
-                        )}
+              products.length > 0 ?
+                products.map((product: ProductItemResponse) => (
+                  <>
+                    <div key={product.id} className="flex justify-between pt-2">
+                      <div className="text-base mr-1.5">
+                        {product.title}
+                      </div>
+                      <div className="text-base mx-1.5">
+                        {basket?.[product.id]?.count} x
+                      </div>
+                      <div className="text-base ml-1.5">
+                        {parseInt(product.price.toString())} Lei
+                      </div>
                     </div>
-                )
+                    <Divider className="w-[97%] mx-auto bg-white/30 mb-2 mt-1"/>
+                  </>
+                ))
+                :
+                <div>
+                  Coș gol
+                </div>
             }
-            <Modal
-                scrollBehavior="outside"
-                backdrop="blur"
-                isOpen={isOpen}
-                onOpenChange={onOpenChange}
+            {products.length > 0 && (
+              <>
+                <div className="mt-4 flex justify-between w-full">
+                  <div className="">Prețul Total: </div>
+                  <div className="font-bold">{totalPrice} Lei</div>
+                </div>
+                <Button
+                  onPress={onOpen}
+                  size="sm"
+                  className="bg-black text-white font-medium text-base rounded-default w-full py-4 mt-4"
+                >
+                  Comandă!
+                </Button>
+              </>
+            )}
+          </PopoverContent>
+        </Popover>
+        <Modal
+          scrollBehavior="outside"
+          backdrop="blur"
+          isOpen={isOpen}
+          onOpenChange={onOpenChange}
+          classNames={{
+            wrapper: "items-center sm:items-center md:items-center",
+            base: "rounded-default bg-white text-black my-0",
+            closeButton: "top-6 right-3 text-white bg-black p-1 text-3xl"
+          }}
+        >
+          <ModalContent>
+            <ModalHeader className="flex flex-col gap-1 text-xl md:text-3xl">
+              Trimite comanda acum!
+            </ModalHeader>
+            <ModalBody className="gap-2 md:gap-3 mb-3">
+              <Input
+                variant="bordered"
+                label="Nume..."
+                size="sm"
                 classNames={{
-                    wrapper: "items-center sm:items-center md:items-center",
-                    base: "rounded-default bg-white text-black my-0",
-                    closeButton: "top-6 right-3 text-white bg-black p-1 text-3xl"
+                  inputWrapper: "rounded-default px-4 border-2",
+                  label: "text-lg md:text-xl text-black"
                 }}
-            >
-                <ModalContent>
-                    <ModalHeader className="flex flex-col gap-1 text-xl md:text-3xl">
-                        Trimite comanda acum!
-                    </ModalHeader>
-                    <ModalBody className="gap-2 md:gap-3 mb-3">
-                        <Input
-                            variant="bordered"
-                            label="Nume..."
-                            size="sm"
-                            classNames={{
-                                inputWrapper: "rounded-default px-4 border-2",
-                                label: "text-lg md:text-xl text-black"
-                            }}
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                        />
-                        <Input
-                            variant="bordered"
-                            label="Telefon..."
-                            size="sm"
-                            classNames={{
-                                inputWrapper: "rounded-default px-4 border-2",
-                                label: "text-lg md:text-xl text-black"
-                            }}
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                        />
-                        <Textarea
-                            variant="bordered"
-                            label="Comentariu..."
-                            size="sm"
-                            classNames={{
-                                inputWrapper: "rounded-default px-4 border-2",
-                                label: "text-lg md:text-xl text-black"
-                            }}
-                            value={comment}
-                            onChange={(e) => setComment(e.target.value)}
-                        />
-                    </ModalBody>
-                    <ModalFooter>
-                        <Button
-                            onPress={onSubmit}
-                            size="lg"
-                            className="bg-black !text-white font-medium text-lg md:text-xl rounded-default w-full py-4"
-                        >
-                            Trimite
-                        </Button>
-                    </ModalFooter>
-                </ModalContent>
-            </Modal>
-        </div>
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <Input
+                variant="bordered"
+                label="Telefon..."
+                size="sm"
+                classNames={{
+                  inputWrapper: "rounded-default px-4 border-2",
+                  label: "text-lg md:text-xl text-black"
+                }}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+              <Textarea
+                variant="bordered"
+                label="Comentariu..."
+                size="sm"
+                classNames={{
+                  inputWrapper: "rounded-default px-4 border-2",
+                  label: "text-lg md:text-xl text-black"
+                }}
+                value={comment}
+                onChange={(e) => setComment(e.target.value)}
+              />
+            </ModalBody>
+            <ModalFooter>
+              <Button
+                onPress={onSubmit}
+                size="lg"
+                className="bg-black !text-white font-medium text-lg md:text-xl rounded-default w-full py-4"
+              >
+                Trimite
+              </Button>
+            </ModalFooter>
+          </ModalContent>
+        </Modal>
+      </div>
     );
 };

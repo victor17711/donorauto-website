@@ -29,20 +29,31 @@ export function useSessionStorage<T>(key: string, initialValue: T): [T, React.Di
 
 export function useSessionStorageValue<T>(key: string, defaultValue: T): T {
     const [value, setValue] = useState<T>(() => {
-        if (typeof window !== 'undefined') {
-            const storedValue = window.sessionStorage.getItem(key);
-            return storedValue ? JSON.parse(storedValue) : defaultValue;
+        // Wrapping in try/catch to catch the wrong json string at parsing
+        try {
+            if (typeof window !== 'undefined') {
+                const storedValue = window.sessionStorage.getItem(key);
+                return storedValue ? JSON.parse(storedValue) : defaultValue;
+            }
+
+            return defaultValue;
+        } catch {
+            return defaultValue;
         }
-        return defaultValue;
     });
 
     useEffect(() => {
-        if (typeof window === 'undefined') {
-            return;
-        }
+        // Wrapping in try/catch to catch the wrong json string at parsing
+        try {
+            if (typeof window === 'undefined') {
+                return;
+            }
 
-        const storedValue = window.sessionStorage.getItem(key);
-        setValue(storedValue ? JSON.parse(storedValue) : defaultValue);
+            const storedValue = window.sessionStorage.getItem(key);
+            setValue(storedValue ? JSON.parse(storedValue) : defaultValue);
+        } catch {
+            setValue(defaultValue);
+        }
     }, [key, defaultValue]);
 
     return value;

@@ -93,26 +93,31 @@ export default function Footer() {
                         </a>
                     </div>
                 </div>
-                <div className="flex gap-4 md:gap-10 xl:gap-20 text-white">
-                    {linkColumns.map(({title, links}, index) =>
-                        <div key={index} className="flex flex-col gap-8">
-                            <p className="text-base sm:text-lg font-medium">
-                                {title}
-                            </p>
-                            <ul className="flex flex-col gap-3 text-white">
-                                {Object.entries(links).map(([key, value]) =>
-                                    <li key={key}>
-                                        <Link
-                                            className="text-white text-sm sm:text-base"
-                                            href={value}
-                                            target={value.startsWith("http") ? "_blank" : "_self"}
-                                        >
-                                            {key}
-                                        </Link>
-                                    </li>
-                                )}
-                            </ul>
-                        </div>
+                <div
+                    className="grid gap-y-8 gap-x-4 md:gap-x-10 2xl:gap-x-20 text-white"
+                    style={{
+                        gridTemplateColumns: `repeat(${linkColumns.length}, minmax(0, 1fr))`
+                    }}
+                >
+                    {linkColumns.map(({title}) =>
+                        <p key={title} className="text-base sm:text-lg font-medium">
+                            {title}
+                        </p>
+                            )}
+                    {linkColumns.map(({title, links}) =>
+                        <ul key={title} className="flex flex-col gap-3 text-white">
+                            {Object.entries(links).map(([key, value]) =>
+                                <li key={key}>
+                                    <Link
+                                        className="text-white text-sm sm:text-base"
+                                        href={value}
+                                        target={value.startsWith("http") ? "_blank" : "_self"}
+                                    >
+                                        {key}
+                                    </Link>
+                                </li>
+                            )}
+                        </ul>
                     )}
                 </div>
                 {/*-------------Column *---------------*/}
@@ -182,7 +187,7 @@ export default function Footer() {
                 </div>
             </div>
             <div
-                className="bg-[#0B090A] text-[10px] sm:text-xs md:text-base w-full min-h-[50px] gap-2 flex justify-between items-center px-3 md:px-5 xl:px-20 2xl:px28 text-[#AAAAAA]">
+                className="bg-[#0B090A] mt-8 text-[10px] sm:text-xs md:text-base w-full min-h-[50px] gap-2 flex justify-between items-center px-3 md:px-5 xl:px-20 2xl:px28 text-[#AAAAAA]">
                 <p>
                     2024 © Megasimetric SRL – All rights reserved
                 </p>

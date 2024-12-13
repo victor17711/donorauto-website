@@ -52,7 +52,6 @@ export default function CarPage(props: { id: string }) {
             .then((response) => {
                 if (response.success) {
                     setCar(response.data);
-                    console.log(response.data)
                 }
             });
 

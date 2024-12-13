@@ -11,7 +11,7 @@ export default async function Page() {
     return (
         <>
             <RootNavbar/>
-            <main>
+            <main className="min-h-[50vh]">
                 <RentPage/>
             </main>
             <Footer/>

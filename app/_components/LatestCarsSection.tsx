@@ -67,7 +67,7 @@ export default function LatestCarsSection() {
                         accesibile. Alege confortul și siguranța cu Donor Auto.
                     </p>
                 </div>
-                <div className="flex gap-5">
+                <div className="flex gap-3 sm:gap-5">
                     {carTypeArr.map((type) =>
                         <Button
                             key={type}

@@ -19,7 +19,7 @@ export default function Page() {
         <>
             <RootNavbar/>
             <main>
-                <SectionWrapper className="mt-[40px] pb-[180px]">
+                <SectionWrapper className="mt-[40px] pb-[180px] overflow-hidden">
                     <HeaderWithBackground background="bg-[url(/insurance-background.png)]">
                         Despre Noi
                     </HeaderWithBackground>

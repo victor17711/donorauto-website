@@ -141,7 +141,7 @@ export default function RentPage() {
     return (
         <>
             <SectionWrapper>
-                <form className={`${plusJakartaSansFont.className} min-h-[360px] rounded-default bg-primary p-5 md:p-8 flex justify-between 
+                <form className={`${plusJakartaSansFont.className} min-h-[360px] rounded-default bg-primary p-4 sm:p-6 md:p-8 flex justify-between 
    flex-col lg:flex-row gap-5 bg-[url(/rent-card-background.png)] bg-no-repeat`}
                 >
                     <div className="flex flex-col gap-5 md:w-[40%] lg:w-[21%]">
@@ -163,7 +163,7 @@ export default function RentPage() {
                     </div>
                     <div className="flex flex-col gap-[14px]">
                         <div
-                            className="bg-black/70 rounded-default px-6 lg:px-12 py-4 lg:py-6 flex flex-col justify-between gap-[16px]">
+                            className="bg-black/70 rounded-default px-4 md:px-8 lg:px-12 py-4 lg:py-6 flex flex-col justify-between gap-[16px]">
                             <div className="flex gap-2 items-center">
                                 <div
                                     className="rounded-full w-4 h-4 bg-[#4EE9354D]/30 flex justify-center items-center">
@@ -234,7 +234,7 @@ export default function RentPage() {
                             </div>
                         </div>
                         <div
-                            className="bg-black/70 rounded-default px-8 lg:px-12 py-4 lg:py-6 flex flex-col justify-between gap-[16px]">
+                            className="bg-black/70 rounded-default px-4 md:px-8 lg:px-12 py-4 lg:py-6 flex flex-col justify-between gap-[16px]">
                             <div className="flex gap-2 items-center">
                                 <div className="rounded-full w-4 h-4 bg-primary/30 flex justify-center items-center">
                                     <div className="rounded-full w-2 h-2 bg-primary"></div>
@@ -307,7 +307,7 @@ export default function RentPage() {
             </SectionWrapper>
             <SectionWrapper className="mt-[63px]">
                 <form
-                    className="rounded-default px-[20px] lg:px-[44px] pb-3 flex flex-col md:flex-row [&>div]:w-full md:[&>div]:w-auto
+                    className="rounded-default px-[20px] lg:px-[44px] py-4 sm:pt-0 flex flex-col md:flex-row [&>div]:w-full md:[&>div]:w-auto
              flex-wrap items-center bg-primary justify-between gap-4 md:gap-[2%] font-medium text-[24px] lg:text-[33px]">
                     <p>
                         Filtru:

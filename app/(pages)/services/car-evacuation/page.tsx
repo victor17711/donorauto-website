@@ -28,7 +28,7 @@ export default async function Page() {
                     </HeaderWithBackground>
                     <div className="flex flex-col md:flex-row gap-8 mt-14 items-start">
                         <div
-                            className="flex flex-col items-center justify-center h-[440px] rounded-default bg-[#252525] p-8 gap-6 md:min-w-[35%] text-center md:sticky md:top-[90px]">
+                            className="flex flex-col items-center justify-center rounded-default bg-[#252525] p-4 sm:p-6 md:p-8 gap-6 md:min-w-[35%] text-center md:sticky md:top-[90px]">
                             <Image src="/communication.svg" alt="communication"/>
                             <p className="font-semibold text-[34px]">
                                 Ai nevoie de ajutor ?
@@ -60,7 +60,7 @@ export default async function Page() {
                                 </Button>
                             </div>
                         </div>
-                        <div className="w-full flex flex-col gap-8">
+                        <div className="max-w-full flex flex-col gap-8">
                             <div
                                 className="rounded-default h-[440px] bg-primary flex items-center justify-center bg-no-repeat bg-cover bg-[url(/evacuation-car-rectangles-bg.png)] w-full">
                                 <Image radius="none" src="/car-evacuation.png" alt="evacuation car"

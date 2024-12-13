@@ -17,7 +17,7 @@ export default async function Page() {
         <>
             <RootNavbar/>
             <main>
-                <SectionWrapper extended className="pt-14 pb-48 flex flex-col items-center">
+                <SectionWrapper extended className="pt-14 pb-48 flex flex-col items-center overflow-hidden">
                     <p className="text-xl text-[#EE4343] font-medium tracking-widest">
                         SERVICII
                     </p>

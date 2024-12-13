@@ -1,6 +1,7 @@
 import {CarCardProps, CarTagFullName} from "@/app/types";
 import {Image} from "@nextui-org/image";
 import Link from "next/link";
+import {Card} from "@nextui-org/card";
 
 interface Props {
     item: CarCardProps
@@ -35,9 +36,17 @@ function CarTag({tag}: { tag: CarCardProps["tag"] }) {
 
 export default function CarCard({item}: Props) {
     return (
-        <Link className="min-w-[220px] md:min-w-[340px] max-w-[20%]" href={`/services/rent/${item.id}`}>
+        <Card
+          as={Link}
+          className="min-w-[220px] md:min-w-[340px] max-w-[20%] bg-transparent hover:opacity-90 !transition-opacity"
+          href={`/services/rent/${item.id}`}
+          isPressable
+        >
             <div className="relative">
-                <Image className="rounded-default aspect-[3/2]" src={item.image} alt={item.model}/>
+                <Image
+                  className="rounded-default aspect-[3/2] object-cover"
+                  src={item.image}
+                  alt={item.model}/>
                 <CarTag tag={item.tag}/>
             </div>
             <div className="mt-3 md:mt-5 flex flex-col gap-2 md:gap-3">
@@ -68,6 +77,6 @@ export default function CarCard({item}: Props) {
                     </div>
                 </div>
             </div>
-        </Link>
+        </Card>
     );
 };

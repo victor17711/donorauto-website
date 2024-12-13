@@ -17,7 +17,7 @@ export default async function Page() {
         <>
             <RootNavbar/>
             <main>
-                <SectionWrapper extended className="mt-[68px]">
+                <SectionWrapper extended className="mt-[68px] overflow-hidden">
                     <H2 className="text-center md:px-30%">
                         Aici puteți comanda orice tip de Asigurare
                     </H2>

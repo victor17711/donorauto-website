@@ -31,7 +31,7 @@ export default async function Page() {
                         Cariera ta la Donor Auto
                     </H2>
                     <div
-                        className="rounded-default relative flex justify-end items-center p-6 md:p-8 bg-primary bg-[url(/careers-background.png)] bg-no-repeat min-h-[360px] mt-20">
+                        className="rounded-default relative flex justify-end items-center p-4 sm:p-6 md:p-8 bg-primary bg-[url(/careers-background.png)] bg-no-repeat min-h-[360px] mt-20">
                         <div className="absolute left-0 top-0 z-10 h-full w-full bg-black/60 lg:bg-transparent"></div>
                         <div
                             className={`${plusJakartaSansFont.className} relative z-20 flex flex-col gap-3 max-w-[460px]`}>

@@ -77,7 +77,7 @@ export default function ShopAddToCart({className, product, id, ...props}: Props)
                     })
                 }
                 radius="full"
-                className={`${plusJakartaSansFont.className} font-medium bg-primary text-lg`}
+                className={`${plusJakartaSansFont.className} font-medium bg-primary text-sm md:text-lg`}
             >
                 Adaugă în coș
             </Button>

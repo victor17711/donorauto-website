@@ -13,30 +13,30 @@ export default function Tabs() {
     const [tab, setTab] = useState<number>(0);
     return (
         <>
-            <SectionWrapper className="flex flex-col gap-16 mb-28">
+            <SectionWrapper className="flex flex-col gap-16 mb-28 overflow-hidden">
                 <div className="flex flex-col items-center">
                     <PredHeader text="VIZIUNEA NOASTRĂ"/>
                     <H2 className="mt-4 text-center">
                         DonorAuto îți oferă
                     </H2>
-                    <div className="flex gap-3 sm:gap-7 rounded-full bg-[#252525] p-[10px] mt-8">
+                    <div className="flex gap-1 sm:gap-7 rounded-full bg-[#252525] p-2 sm:p-[10px] mt-8">
                         <Button
                             radius="full"
-                            className={`${tab === 0 ? 'bg-primary' : 'bg-black'} font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5`}
+                            className={`${tab === 0 ? 'bg-primary' : 'bg-black'} sm:font-semibold text-xs sm:text-[24px] py-4 sm:py-6 w-max px-3 sm:px-5`}
                             onClick={() => setTab(0)}
                         >
                             Tractare Auto
                         </Button>
                         <Button
                             radius="full"
-                            className={`${tab === 1 ? 'bg-primary' : 'bg-black'} font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5`}
+                            className={`${tab === 1 ? 'bg-primary' : 'bg-black'} sm:font-semibold text-xs sm:text-[24px] py-4 sm:py-6 w-max px-3 sm:px-5`}
                             onClick={() => setTab(1)}
                         >
                             Asigurari auto
                         </Button>
                         <Button
                             radius="full"
-                            className={`${tab === 2 ? 'bg-primary' : 'bg-black'} font-medium sm:font-semibold text-lg sm:text-[24px] py-4 sm:py-6 w-max px-5`}
+                            className={`${tab === 2 ? 'bg-primary' : 'bg-black'} sm:font-semibold text-xs sm:text-[24px] py-4 sm:py-6 w-max px-3 sm:px-5`}
                             onClick={() => setTab(2)}
                         >
                             Chirie Auto

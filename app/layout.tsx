@@ -45,9 +45,9 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" className="dark h-full">
+        <html lang="en" className="dark">
         <body
-            className={`${poppins.className} antialiased h-full`}
+            className={`${poppins.className} antialiased min-h-screen`}
         >
         <Providers>
             <TopContactBox/>
