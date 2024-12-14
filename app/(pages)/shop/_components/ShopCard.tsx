@@ -19,7 +19,7 @@ export default function ShopCard({item, className, addToBasket}: Props) {
                 className={`w-full flex flex-col gap-3 text-white items-start rounded-default shadow-none bg-transparent ${className}`}
             >
                 <Link href={`/shop/${item.id}`}
-                      className={`flex flex-col gap-3 text-white items-start ${className}`}
+                      className={`flex flex-col gap-3 text-white items-start hover:opacity-80 transition-opacity ${className}`}
                 >
                     <Image
                         src={item.image}

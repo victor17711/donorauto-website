@@ -50,17 +50,17 @@ export default function Page() {
                             </p>
                             <ul className="mt-10 leading-[40px] font-medium ml-2">
                                 <li className="flex gap-3 items-center">
-                                    <FaCheckCircle size={20} className="text-primary"/>
+                                    <FaCheckCircle className="text-primary min-w-5 min-h-5"/>
                                     Oferim o gamă largă de opțiuni de închiriere auto pentru a satisface nevoile dvs. de
                                     transport – Închiriere auto cu Donor Auto
                                 </li>
                                 <li className="flex gap-3 items-center">
-                                    <FaCheckCircle size={20} className="text-primary"/>
+                                    <FaCheckCircle className="text-primary min-w-5 min-h-5"/>
                                     Închirierea unei mașini cu Donor Auto este convenabilă și ușoară – Oferim opțiuni de
                                     închiriere pe termen scurt, zilnic, săptămânal sau lunar
                                 </li>
                                 <li className="flex gap-3 items-center">
-                                    <FaCheckCircle size={20} className="text-primary"/>
+                                    <FaCheckCircle className="text-primary min-w-5 min-h-5"/>
                                     Asigurăm siguranța și economia combustibilului pentru toate mașinile noastre de
                                     închiriat – Asigurare, garanție
                                 </li>

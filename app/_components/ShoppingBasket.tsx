@@ -136,7 +136,11 @@ export default function ShoppingBasket() {
                   <div className="font-bold">{totalPrice} Lei</div>
                 </div>
                 <Button
-                  onPress={onOpen}
+                  onPress={() => {
+                    // Open Modal and close Popover
+                    onOpen();
+                    setOpen(false);
+                  }}
                   size="sm"
                   className="bg-black text-white font-medium text-base rounded-default w-full py-4 mt-4"
                 >

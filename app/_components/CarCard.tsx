@@ -38,7 +38,7 @@ export default function CarCard({item}: Props) {
     return (
         <Card
           as={Link}
-          className="min-w-[220px] md:min-w-[340px] max-w-[20%] bg-transparent hover:opacity-90 !transition-opacity"
+          className="min-w-[220px] md:min-w-[340px] max-w-[20%] bg-transparent hover:opacity-90 !transition-all"
           href={`/services/rent/${item.id}`}
           isPressable
         >
