@@ -142,11 +142,11 @@ export default function RentPage() {
         <>
             <SectionWrapper>
                 <form className={`${plusJakartaSansFont.className} min-h-[360px] rounded-default bg-primary p-4 sm:p-6 md:p-8 flex justify-between 
-   flex-col lg:flex-row gap-5 bg-[url(/rent-card-background.png)] bg-no-repeat`}
+   flex-col lg:flex-row gap-5 bg-[url(/rectangles-background-1.svg)] sm:bg-[url(/rent-card-background.png)] bg-no-repeat`}
                 >
                     <div className="flex flex-col gap-5 md:w-[40%] lg:w-[21%]">
-                        <h2 className="font-semibold leading-[48px] text-[32px]">
-                            Chirie auto chișinău
+                        <h2 className="font-semibold leading-[48px] text-[30px]">
+                            Chirie auto Chișinău
                         </h2>
                         <p className="font-medium leading-[24px]">
                             Documente minime pentru a finaliza rezervarea, fără limită de kilometri, fără plăți în plus

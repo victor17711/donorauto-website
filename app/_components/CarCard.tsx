@@ -38,13 +38,13 @@ export default function CarCard({item}: Props) {
     return (
         <Card
           as={Link}
-          className="min-w-[220px] md:min-w-[340px] max-w-[20%] bg-transparent hover:opacity-90 !transition-all"
+          className="min-w-[220px] md:min-w-[340px] max-w-[20%] bg-transparent hover:opacity-90 rounded-sm"
           href={`/services/rent/${item.id}`}
           isPressable
         >
             <div className="relative">
                 <Image
-                  className="rounded-default aspect-[3/2] object-cover"
+                  className="rounded-default aspect-square object-cover"
                   src={item.image}
                   alt={item.model}/>
                 <CarTag tag={item.tag}/>

@@ -27,7 +27,7 @@ export default function ShopCardsList({items, className, isHorizontal, ...props}
         >
             {items.map(item =>
                 <ShopCard
-                    className={isHorizontal ? "min-w-[200px] md:min-w-[290px]" : ""}
+                    className={isHorizontal ? "min-w-[200px] md:min-w-[290px] max-w-80 md:max-w-96" : ""}
                     key={item.id}
                     item={item}
                     addToBasket={() => addToBasket({

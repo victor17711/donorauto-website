@@ -132,7 +132,7 @@ export default function CarPage(props: { id: string }) {
                         />
                     </div>
                     <div className="flex flex-col gap-8 md:w-[60%]">
-                        <ImageSlider images={car.images ?? []}/>
+                        <ImageSlider images={car.images ?? []} className=""/>
                         <div
                             className="flex flex-col sm:flex-row gap-3 rounded-default justify-between border-1 border-[#151515] p-6 lg:pr-20">
                             <div className="flex gap-4">
@@ -193,7 +193,7 @@ export default function CarPage(props: { id: string }) {
                         }
                         {recommendedCars && (
                             <div className="flex flex-col gap-[50px] mt-10">
-                                <H2>
+                                <H2 className="!text-left">
                                     Vedeți și...
                                 </H2>
                                 <CarCardsList items={recommendedCars}/>

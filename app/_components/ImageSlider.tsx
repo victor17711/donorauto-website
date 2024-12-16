@@ -43,7 +43,7 @@ export default function ImageSlider({images, className, ...props}: Props) {
     }
 
   return (
-      <div className={`relative rounded-default w-full aspect-[4/3] ${className}`} {...props}>
+      <div className={`relative rounded-default w-full aspect-square ${className}`} {...props}>
         {/* Image Slide */}
         <div className="overflow-hidden relative rounded-default h-full w-full">
           <AnimatePresence initial={false} custom={direction}>
@@ -51,7 +51,7 @@ export default function ImageSlider({images, className, ...props}: Props) {
                 key={currentIndex}
                 src={images[currentIndex]}
                 alt={`Slide ${currentIndex}`}
-                className={`absolute object-cover rounded-default"`}
+                className={`absolute object-cover rounded-default m-auto"`}
                 custom={direction}
                 initial={{opacity: 0, x: direction === 1 ? 100 : -100}}
                 animate={{opacity: 1, x: 0}}

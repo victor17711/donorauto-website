@@ -16,13 +16,13 @@ export default function BlogCard({item, className, ...props}: Props) {
  return (
   <Link
       href={`/blog/${item.id}`}
-      className={`w-full flex flex-col text-white items-start rounded-default hover:opacity-80 transition-all duration-200 ${className}`}
+      className={`w-full flex flex-col text-white items-start rounded-default hover:opacity-80 transition-all ${className}`}
       {...props}
   >
    <Image
        src={item.image}
        alt={item.title}
-       className="rounded-default aspect-[3/2] object-cover"
+       className="rounded-default aspect-square object-cover"
    />
    <span className="flex gap-1 text-[#C9C9C9] font-medium mt-6">
     <FiCalendar size={20} />

@@ -35,7 +35,7 @@ export default function ShopImageSlider({ images, className, ...props }: Props) 
   return (
       <div className={`relative rounded-default w-full ${className}`} {...props}>
         {/* Main Image Slide */}
-        <div className="overflow-hidden relative rounded-default w-full aspect-[4/3]">
+        <div className="overflow-hidden relative rounded-default w-full aspect-square">
           <AnimatePresence initial={false} custom={direction}>
             <motion.img
                 key={currentIndex}
