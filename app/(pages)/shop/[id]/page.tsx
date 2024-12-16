@@ -114,10 +114,10 @@ export default async function Page({params: {id}}: Props) {
                         >
                             {product.title}
                         </HeaderWithBackground>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-start relative">
                             <ShopImageSlider images={product.images}/>
                             <div
-                                className="rounded-default px-9 py-7 flex flex-col justify-between gap-6 bg-[#252525] font-medium">
+                                className="rounded-default px-9 py-7 flex flex-col justify-between gap-6 bg-[#252525] font-medium sticky top-24">
                                 <div className="flex flex-col">
                                     <p className="text-[40px] md:text-[60px]">
                                         {product.price} MDL
