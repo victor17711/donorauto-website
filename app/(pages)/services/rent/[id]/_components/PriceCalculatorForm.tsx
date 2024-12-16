@@ -51,6 +51,7 @@ export default function PriceCalculatorForm({
     const [startDate, setStartDate] = date.start;
     const [endDate, setEndDate] = date.end;
     const [startTime, setStartTime] = time.start;
+    const [endTime, setEndTime] = time.end;
     const [selectedInsurance, setSelectedInsurance] = insurance;
 
     const [name, setName] = useState<string>('');
@@ -72,6 +73,7 @@ export default function PriceCalculatorForm({
         formData.append('start_date', startDate ? startDate.toString() : '');
         formData.append('end_date', endDate ? endDate.toString() : '');
         formData.append('start_time', startTime ? startTime.toString() : '');
+        formData.append('end_time', endTime ? endTime.toString() : '');
         formData.append('selected_insurance', selectedInsurance ? selectedInsurance.toString() : '');
         formData.append('car', id);
 
@@ -105,32 +107,56 @@ export default function PriceCalculatorForm({
             </p>
             <div className="flex flex-col gap-[14px] w-full">
                 <I18nProvider locale="ro-MD">
-                    <DatePicker
-                        variant="bordered"
-                        label="Data eliberării"
-                        radius="full"
-                        value={startDate ? parseDate(startDate) : today(getLocalTimeZone())}
-                        onChange={(value) => setStartDate(value?.toString())}
-                        minValue={today(getLocalTimeZone())}
-                        maxValue={endDate ? parseDate(endDate) : undefined}
-                    />
+                    <div className="flex gap-2 w-full">
+                        <DatePicker
+                            className="w-[60%]"
+                            variant="bordered"
+                            label="Data eliberării"
+                            radius="full"
+                            value={startDate ? parseDate(startDate) : undefined}
+                            onChange={(value) => setStartDate(value?.toString())}
+                            minValue={today(getLocalTimeZone())}
+                            maxValue={endDate ? parseDate(endDate) : undefined}
+                        />
+                        <TimeInput
+                            variant="bordered"
+                            label="Ora eliberării"
+                            hourCycle={24}
+                            className="w-[38.5%]"
+                            radius="full"
+                            value={startTime ? parseTime(startTime) : undefined}
+                            onChange={(value) => setStartTime(value?.toString())}
+                        />
+                    </div>
                 </I18nProvider>
                 <I18nProvider locale="ro-MD">
-                    <DatePicker
-                        variant="bordered"
-                        label="Data returnării"
-                        value={endDate ? parseDate(endDate) : undefined}
-                        onChange={(value) => setEndDate(value?.toString())}
-                        radius="full"
-                        minValue={startDate ? parseDate(startDate) : today(getLocalTimeZone())}
-                    />
+                    <div className="flex gap-2 w-full">
+                        <DatePicker
+                            className="w-[60%]"
+                            variant="bordered"
+                            label="Data returnării"
+                            value={endDate ? parseDate(endDate) : undefined}
+                            onChange={(value) => setEndDate(value?.toString())}
+                            radius="full"
+                            minValue={startDate ? parseDate(startDate) : today(getLocalTimeZone())}
+                        />
+                        <TimeInput
+                            variant="bordered"
+                            label="Ora returnării"
+                            hourCycle={24}
+                            className="w-[38.5%]"
+                            radius="full"
+                            value={endTime ? parseTime(endTime) : undefined}
+                            onChange={(value) => setEndTime(value?.toString())}
+                        />
+                    </div>
                 </I18nProvider>
                 <div className="flex gap-2 w-full">
                     <Select
                         variant="bordered"
                         label="Locul preluării"
                         radius="full"
-                        className="w-[60%]"
+                        className="w-full"
                         selectedKeys={[startLocation?.toString() ?? '']}
                         onSelectionChange={(keys) => setStartLocation(parseInt(keys.currentKey ?? ''))}
                     >
@@ -140,15 +166,6 @@ export default function PriceCalculatorForm({
                             </SelectItem>
                         )}
                     </Select>
-                    <TimeInput
-                        variant="bordered"
-                        label="Ora"
-                        hourCycle={24}
-                        className="w-[38.5%]"
-                        radius="full"
-                        value={startTime ? parseTime(startTime) : undefined}
-                        onChange={(value) => setStartTime(value?.toString())}
-                    />
                 </div>
                 <Select
                     variant="bordered"

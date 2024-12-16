@@ -11,7 +11,7 @@ export default async function Page() {
     return (
         <>
             <RootNavbar/>
-            <main className="min-h-[50vh]">
+            <main className="min-h-[50vh] flex flex-col">
                 <RentPage/>
             </main>
             <Footer/>

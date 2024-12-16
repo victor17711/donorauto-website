@@ -211,7 +211,7 @@ export default function RentPage() {
                                         selectorIcon={<IoIosArrowDown color="white"/>}
                                         // [&>div>span]: Input's label tag, [&>div>div>div>div]: input value's tag
                                         className={`[&>div>span]:!text-base [&>div>span]:!text-white [&>div>span]:!font-bold [&>div>span]:mb-1 [&>div>div>div>div]:text-xs [&>div]:border-none`}
-                                        value={startDate ? parseDate(startDate) : today(getLocalTimeZone())}
+                                        value={startDate ? parseDate(startDate) : undefined}
                                         onChange={(value) => setStartDate(value?.toString())}
                                     />
                                 </I18nProvider>
@@ -280,7 +280,7 @@ export default function RentPage() {
                                         className={`[&>div>span]:!text-base [&>div>span]:!text-white [&>div>span]:!font-bold [&>div>span]:mb-1
               [&>div>div>div>div]:text-xs [&>div]:border-none`}
                                         onChange={(value) => setEndDate(value?.toString())}
-                                        value={endDate ? parseDate(endDate) : today(getLocalTimeZone())}
+                                        value={endDate ? parseDate(endDate) : undefined}
                                         minValue={startDate ? parseDate(startDate) : today(getLocalTimeZone())}
                                     />
                                 </I18nProvider>

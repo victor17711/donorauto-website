@@ -4,6 +4,7 @@ export type ProductItemResponse = {
     price: number;
     price_discount: number;
     description: string;
+    delivery: string;
     images: string[];
     category: {
         id: number;

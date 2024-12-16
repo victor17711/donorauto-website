@@ -71,7 +71,9 @@ export default function Tabs() {
                                 </li>
                             </ul>
                         </div>
-                        <Image className="rounded-default" src="/car-service-background.jpeg" alt="car service"/>
+                        <div className="rounded-default max-w-[45%] overflow-hidden">
+                            <video className="w-full" src="/about_0.mp4" autoPlay controls></video>
+                        </div>
                     </div>
                 )}
                 {tab === 1 && (
@@ -102,7 +104,9 @@ export default function Tabs() {
                                 </li>
                             </ul>
                         </div>
-                        <Image className="rounded-default" src="/car-service-background.jpeg" alt="car service"/>
+                        <div className="max-w-[45%] w-full">
+                            <Image className="rounded-default" src="/insurance-background.png" alt="car service"/>
+                        </div>
                     </div>
                 )}
                 {tab === 2 && (
@@ -133,7 +137,9 @@ export default function Tabs() {
                                 </li>
                             </ul>
                         </div>
-                        <Image className="rounded-default" src="/car-service-background.jpeg" alt="car service"/>
+                        <div className="max-w-[45%] w-full">
+                            <Image className="rounded-default" src="/car-rent-background.png" alt="car service"/>
+                        </div>
                     </div>
                 )}
             </SectionWrapper>

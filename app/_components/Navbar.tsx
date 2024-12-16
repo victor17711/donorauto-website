@@ -110,7 +110,7 @@ export default function RootNavbar() {
                 radius="full"
                 className="bg-primary"
                 as={Link}
-                href="#"
+                href="tel:+373 206-214-2298"
             >
               Sună acum
             </Button>

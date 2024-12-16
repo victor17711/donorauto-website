@@ -78,7 +78,7 @@ export default async function Page({params: {id}}: Props) {
             images: item.images,
             category: item.category.name,
             description: item.description,
-            shippingAndDelivery: item.description,
+            shippingAndDelivery: item.delivery,
         };
     }
 
@@ -138,7 +138,9 @@ export default async function Page({params: {id}}: Props) {
                                 Cumparare și livrare
                             </h3>
                             <p className={`${plusJakartaSansFont.className} text-[22px] lg:pr-40`}>
-                                Text Static
+                                {
+                                    product.shippingAndDelivery
+                                }
                             </p>
                         </div>
                     </SectionWrapper>
