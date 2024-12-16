@@ -98,6 +98,7 @@ export default function CarPage(props: { id: string }) {
                 <HeaderWithBackground background="bg-[url(/insurance-background.png)]">
                     {car.brand} {car.model} {car.year}
                 </HeaderWithBackground>
+                <ImageSlider images={car.images ?? []} className="md:hidden mt-8"/>
                 <div className="flex flex-col md:flex-row gap-8 md:gap-[5%] mt-8 md:mt-16">
                     <div className="md:w-[35%]">
                         <div
@@ -132,7 +133,7 @@ export default function CarPage(props: { id: string }) {
                         />
                     </div>
                     <div className="flex flex-col gap-8 md:w-[60%]">
-                        <ImageSlider images={car.images ?? []} className=""/>
+                        <ImageSlider images={car.images ?? []} className="hidden md:block max-w-[700px] self-center"/>
                         <div
                             className="flex flex-col sm:flex-row gap-3 rounded-default justify-between border-1 border-[#151515] p-6 lg:pr-20">
                             <div className="flex gap-4">
