@@ -133,7 +133,7 @@ export default function CarPage(props: { id: string }) {
                         />
                     </div>
                     <div className="flex flex-col gap-8 md:w-[60%]">
-                        <ImageSlider images={car.images ?? []} className="hidden md:block max-w-[700px] self-center"/>
+                        <ImageSlider images={car.images ?? []} className="hidden md:block"/>
                         <div
                             className="flex flex-col sm:flex-row gap-3 rounded-default justify-between border-1 border-[#151515] p-6 lg:pr-20">
                             <div className="flex gap-4">

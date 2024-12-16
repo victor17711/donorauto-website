@@ -51,7 +51,7 @@ export default function ImageSlider({images, className, ...props}: Props) {
                 key={currentIndex}
                 src={images[currentIndex]}
                 alt={`Slide ${currentIndex}`}
-                className={`absolute object-cover rounded-default m-auto"`}
+                className={`absolute w-full h-full object-cover rounded-default m-auto"`}
                 custom={direction}
                 initial={{opacity: 0, x: direction === 1 ? 100 : -100}}
                 animate={{opacity: 1, x: 0}}
