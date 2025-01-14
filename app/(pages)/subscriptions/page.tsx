@@ -11,7 +11,6 @@ import {SubscriptionItemResponse} from "@/app/types/subscription";
 import RootNavbar from "@/app/_components/Navbar";
 import React from "react";
 import Footer from "@/app/_components/Footer";
-import ModalForm from "@/app/(pages)/subscriptions/_componenets/ModalButtonForm";
 import ModalButtonForm from "@/app/(pages)/subscriptions/_componenets/ModalButtonForm";
 
 export const metadata: Metadata = seoMetaData?.subscription;
